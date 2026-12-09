@@ -97,3 +97,7 @@ Segundo dispositivo independiente, en `devices/cameras/sony/ilme-fx5/1.00/`. La 
 ## Versión 0.6.0 — catálogo ampliado
 
 Registro central `devices/catalog.js` con 26 dispositivos: 16 cámaras (2 simuladores beta y 14 pendientes), 5 dispositivos Hollyland y 5 luces Aputure. Catálogo agrupado por marca, búsqueda de modelos y filtros Todos / Disponibles / Próximamente. Los modelos pendientes no enlazan a simuladores ficticios ni tienen firmware asignado. Se conservaron los nombres de los modelos solicitados con normalización tipográfica. Para implementar un modelo, añadir sus archivos en la ruta de categoría/marca/modelo/firmware, registrar su enlace y cambiar su estado a beta. El catálogo no implica que se hayan desarrollado aún los 24 nuevos simuladores.
+
+## Versión 0.7.0 — identidad de fabricantes y Nikon
+
+28 dispositivos (18 cámaras, 5 transmisores, 5 luces); Nikon D850 y Nikon Z8 están planificados, sin firmware ni simulador. Los siete fabricantes tienen logotipos en las cabeceras, con fondos de contraste y nombre visible incluso si falla la imagen. Las URL y referencias de procedencia están centralizadas en `devices/catalog.js`. Se usan recursos externos de Wikimedia Commons, Brandfetch y Euro Cine Expo; requieren conexión, y su disponibilidad puede variar. Las marcas pertenecen a sus titulares; MENUS es independiente. Ocho comprobaciones de catálogo con DOM simulado superadas. Pendiente comprobar la carga real de imágenes y el despliegue público.
