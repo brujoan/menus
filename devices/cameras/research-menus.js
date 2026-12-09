@@ -133,5 +133,9 @@ if(leica){extra("REC",`wbadj|WB ADJUST.||Ajuste fino del balance de blancos; sel
 audiorec|AUDIO REC.|OFF;ON|Registra sonido con imagen compatible.|audio
 contaf|CONT.AF|OFF;ON|Mantiene ajuste continuo de enfoque.|autofocus
 aflamp|AF ASSIST LAMP|OFF;ON|Luz auxiliar de enfoque.|af`);let order=["wb","wbadj","iso","size","quality","audiorec","meter","af","contaf","aflamp","zoom","effect","stab"];g.find(x=>x.name==="REC").ids.sort((a,b)=>order.indexOf(a)-order.indexOf(b));}
+if(sony&&modern){
+const plan={"Shooting":[["Image Quality/Rec",["quality","raw","aspect","codec","rate","sq"]],["Media",["slot","format"]],["Drive Mode",["drive"]],["Shutter/Silent",["silent"]],["Image Stabilization",["stab"]],["Audio Recording",["sound","wind","audioLevel","proxy"]]],"Exposure/Color":[["Exposure",["iso","ev","meter"]],["White Balance",["wb"]],["Color/Tone",["pp","log"]],["Zebra Display",["zebra","gamma","gammaType"]]],"Focus":[["AF/MF",["af","peaking"]],["Focus Area",["area","face"]]],"Setup":[["Area/Date",["pal","language"]],["Display Option",["grid"]],["Reset/Save Settings",["reset"]]]};
+for(const [root,sections] of Object.entries(plan)){const i=g.findIndex(x=>x.name===root);if(i<0)continue;const original=g[i],available=new Set(original.ids),out=[];for(const [name,list] of sections){let ids=list.filter(id=>available.has(id));if(ids.length){out.push({name,root,ids});ids.forEach(id=>available.delete(id))}}if(available.size)out.push({name:root,root,ids:[...available]});g.splice(i,1,...out);out.forEach(x=>x.ids.forEach(id=>R[id].group=root+" / "+x.name))}
+}
 return {rows:R,groups:g};
 };
