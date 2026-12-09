@@ -22,7 +22,7 @@ Grabaciones aportadas por el usuario: 480_1_SHGN7_S001_S001_T002.mov (7:38), seg
 Se han transcrito 41 páginas principales y 20 submenús, con 263 entradas de búsqueda. El aspecto de la pantalla es una reconstrucción HTML/CSS (no capturas). Algunas listas de valores se han completado de forma aproximada para permitir practicar, sin pretender certificarlas como idénticas al firmware. Los ajustes sin selector documentado muestran un aviso de cobertura pendiente. Los avisos de objetivo/tarjeta/RAW reproducen el contexto de la grabación y no son todavía una simulación completa de dependencias entre parámetros. Las funciones físicas, grabación, red, actualización de firmware y personalización avanzada no realizan operaciones reales.
 
 ## Ampliación
-`devices/sony-ilce-7rm4.js`: datos separados de la interfaz. Cada fila usa `etiqueta|valor|alternativas`; el tercer campo admite valores separados por punto y coma, ON, @submenú o !aviso, además de acciones internas. Añadir nuevos dispositivos requiere registrar su ficha y adaptar el renderizador cuando su interfaz sea distinta; no se deben mezclar datos de modelos ni firmwares.
+`devices/cameras/sony/ilce-7rm4/1.20/menu.js`: datos separados de la interfaz. Cada fila usa `etiqueta|valor|alternativas`; el tercer campo admite valores separados por punto y coma, ON, @submenú o !aviso, además de acciones internas. Añadir nuevos dispositivos requiere registrar su ficha y adaptar el renderizador cuando su interfaz sea distinta; no se deben mezclar datos de modelos ni firmwares.
 
 `index.html`: catálogo, renderizador, navegación, búsqueda y persistencia.
 
@@ -48,3 +48,24 @@ Prueba de ejecución de JavaScript con DOM simulado: carga de datos, navegación
 ### Pendientes de fidelidad
 
 La versión 0.2 no es una emulación exacta del firmware. El monitor reproduce el fondo negro observado y los elementos HUD con SVG/CSS; no simula un sensor óptico. Algunos iconos, textos, dependencias y valores se han aproximado; el menú Fn, los indicadores de histograma/nivel/audio y el almacenamiento/tiempo restante son representaciones simplificadas. La guía oficial describe funciones, pero no documenta cada fotograma ni todas las combinaciones del firmware 1.20. Las restantes pantallas de configuración avanzada requieren contraste adicional. La validación final exige comparar todas las pantallas y condiciones con una cámara física o nuevas grabaciones.
+
+## Versión 0.3.0 — guía y búsqueda de ajustes
+
+La cabecera muestra **WEB v0.3.0**, distinta de la versión 1.20 del firmware emulado. Los scripts llevan un parámetro de versión para evitar reutilizar recursos de la versión anterior.
+
+Cada una de las 286 entradas navegables tiene una descripción individual y términos de búsqueda; las condiciones conocidas se muestran junto con el estado calculado y enlaces a los ajustes relacionados. Las condiciones no verificadas se identifican explícitamente. La búsqueda admite tildes, términos en español e inglés, descripciones, rutas, opciones y compatibilidades. Ejemplo: «obturador mecánico» prioriza Toma silenciosa. Los bloqueos de Toma silenciosa (flash, efecto de foto, RR Exp.Larga y primera cortina electrónica) se apoyan en la [guía del modelo](https://helpguide.sony.net/ilc/1930/v1/es/contents/TP0002724547.html).
+
+Estructura de dispositivos:
+
+```
+devices/
+  cameras/sony/ilce-7rm4/1.20/
+    menu.js        # datos de menú
+    state.js       # lógica y HUD del dispositivo
+    help-data.js   # descripciones, palabras clave, condiciones
+    help-ui.js     # buscador y guía contextual
+  transmitters/hollyland/
+  lights/aputure/
+```
+
+La ficha se dibuja fuera del LCD para conservar la réplica visual. Los accesos a submenús respetan los bloqueos del elemento padre. Pruebas iniciales con DOM simulado: cobertura de las 286 descripciones, búsquedas en ambos idiomas, consulta en lenguaje natural, navegación anidada y restricciones de toma silenciosa. Pendiente la revisión de cada condición con el equipo físico; los resúmenes no son una transcripción íntegra del manual y el simulador no reproduce todas las dependencias del firmware.
