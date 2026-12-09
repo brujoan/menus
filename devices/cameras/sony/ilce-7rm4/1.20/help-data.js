@@ -4,8 +4,8 @@ window.SONY_HELP = (() => {
 const out={};
 function page(t,p,items){items.split("\n").forEach((line,i)=>{const [description,keywords="",compat=""]=line.split("|");out[t+"/"+p+"/"+i]={description,keywords,compat}})}
 function sub(name,items){items.split("\n").forEach((line,i)=>{const [description,keywords="",compat=""]=line.split("|");out["sub:"+name+":"+i]={description,keywords,compat}})}
-page(0,0,`Elige si guardar el negativo digital RAW, la imagen procesada JPEG o ambos.|foto archivo extensión cr3 arw raw jpg jpeg calidad|RAW solo deshabilita calidad y tamaño JPEG; JPEG solo deshabilita tipo RAW.
-Determina si el archivo RAW conserva los datos sin compresión o utiliza compresión para reducir el peso.|arw comprimido sin pérdida peso tamaño archivo|Necesita RAW o RAW & JPEG; no se aplica a JPEG.
+page(0,0,`Elige si guardar el negativo digital RAW, la imagen procesada JPEG o ambos.|foto archivo extensión arw raw jpg jpeg calidad|RAW solo deshabilita calidad y tamaño JPEG; JPEG solo deshabilita tipo RAW.
+Determina si el archivo RAW conserva los datos sin compresión o utiliza compresión para reducir el peso.|arw comprimido sin comprimir peso tamaño archivo|Necesita RAW o RAW & JPEG; no se aplica a JPEG.
 Controla el grado de compresión JPEG: extrafina conserva más detalle y ocupa más espacio.|jpg calidad compresión fina artefactos|Requiere que el formato incluya JPEG.
 Selecciona los megapíxeles de los JPEG.|resolución megapixeles 60 mp tamaño foto|Depende de formato JPEG, relación de aspecto y recorte APS-C.
 Cambia las proporciones de la imagen registrada.|aspect ratio cuadrado panorámico 16:9 3:2 formato horizontal vertical|Modifica el tamaño JPEG disponible; el RAW conserva datos de captura según el modo.
