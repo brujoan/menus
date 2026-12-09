@@ -29,6 +29,7 @@ const noCard="Tarjeta de memoria no insertada.", noImage="No hay imágenes.";
 const lensMsg="Lens\n\nEl objetivo no está acoplado correctamente o no es compatible.";
 const blocked=(name,v)=>"Esta operación o ajuste no está disponible como sigue.\n\n"+name+"\n"+v;
 const dataRow=(t,p,r,s)=>D.tabs[t].pages[p][1][r]=s;
+dataRow(1,9,3,"Func. de oper. táctil|Enfoque táctil|Enfoque táctil;Seguim. táctil");
 dataRow(4,4,5,"Ajustes soport. grab.||@Ajustes soport. grab.");
 D.submenus["Ajustes soport. grab."]=["Prior. a soporte grab.|Ranura 1|Ranura 1;Ranura 2","Modo de grabación|Estándar|Estándar;Grabac. simult. (foto);Grabac. simult. (vídeo);Grab simult (foto/vídeo);Separ. (RAW/JPEG);Separ. (JPEG/RAW);Separ. (foto/vídeo)","Conmut. auto soport.|Activar|ON"];
 dataRow(0,2,1,"Ajustes de Variación||@Ajustes de Variación");
@@ -209,10 +210,11 @@ function physicalAction(id,arg){if(id==="power"){if(recording)stop();powered=!po
  if(id==="wheel"){control(arg||"enter");return}
  if(id==="MOVIE"){if(v("1/9/4","Siempre")==="Solo modo Película"&&!movie()){status("Botón MOVIE restringido al modo Película.");return}cam("record");return}
  if(id==="shutter"){cam(movie()&&v("1/3/0","Desactivar")==="Activar"?"record":"photo");return}
+ if(id==="Fn"&&view==="play"){hud("2/0/0");return}
  if(id==="MENU"||id==="Fn"||id==="PLAY"||id==="DISP"){cam({MENU:"menu",Fn:"fn",PLAY:"play",DISP:"disp"}[id]);return}
  if(view==="play"&&["C3","C4","AFON","AEL","Fn"].includes(id)){if(id==="C4"){hud("3/0/2");return}if(id==="C3"){hud("3/0/0");return}if(id==="AFON"){hud("3/1/2");return}if(id==="AEL"){hud("3/2/4");return}return}
  const b=bindings()[id];if(b==="af-on"){physicalFocus();return}if(b==="ae-lock"){aeLocked=!aeLocked;status(aeLocked?"AEL: exposición bloqueada (simulada).":"AEL liberado.");render();return}
- if(b){if(view==="menu")view="shoot";hud(b);return}}
+ if(b){if(b==="1/9/3"){let cur=v(b,"Enfoque táctil");put(b,cur==="Enfoque táctil"?"Seguim. táctil":"Enfoque táctil");status("Func. de oper. táctil → "+v(b,"Enfoque táctil"));render();return}if(b.startsWith("sub:")&&b!==K.iso){window.SonyHelp?.go(b);openRow();return}if(view==="menu")view="shoot";hud(b);return}}
 const originalRenderPhysical=render;render=()=>{originalRenderPhysical();if(!powered){$("screen").innerHTML='<div style="position:absolute;inset:0;background:#000"></div>'}else if(view==="shoot"&&!modal&&(focusMark||aeLocked)){let screen=$("screen");screen.innerHTML+='<div style="position:absolute;left:15%;bottom:16%;font-size:4cqw;color:#8ce29a">'+(focusMark?"● ":"")+(aeLocked?"AEL":"")+'</div>'}};
 const originalControlPhysical=control;control=c=>{if(powered)originalControlPhysical(c)};
 const originalOpenPhysical=openRow;openRow=()=>{if(powered)originalOpenPhysical()};
