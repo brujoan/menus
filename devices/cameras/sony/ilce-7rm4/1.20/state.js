@@ -38,6 +38,8 @@ dataRow(1,0,1,"Modo de exposic. (S&Q)|Exposición manual|Programa auto.;Priorid.
 dataRow(4,1,3,"Selector NTSC/PAL|PAL|PAL;NTSC");
 dataRow(0,0,3,"Tamañ img JPEG|L: 60M|SIZE");
 dataRow(0,0,5,"APS-C/Super 35mm|Desactivar|Automático;Activar;Desactivar");
+dataRow(0,5,2,"Ajust. AF cara/ojos||@Ajust. AF cara/ojos");
+dataRow(2,0,4,"Ctrl con smartphone||@Ctrl con smartphone");
 dataRow(0,4,0,"Modo de enfoque|Enfoque man.|AF-S;AF-A;AF-C;DMF;Enfoque man.");
 dataRow(0,1,1,"RR ISO Alta|Normal|Normal;Bajo;Desactivar");
 dataRow(0,11,4,"Efecto de foto|Desactivar|Desactivar;Cámara de juguete;Color pop;Posterización;Foto retro;Clave alta suave;Color parcial;Monocr. alto contr.;Mono. tonos ricos");
@@ -70,10 +72,12 @@ D.tabs[5].icon='<svg viewBox="0 0 42 30"><path d="M21 1l4 10 11 1-8 7 3 10-10-6-
 const oldTop=topRows, oldCurrent=currentRows, oldOpen=openRow, oldChoose=choose, oldRender=render, oldModal=renderModal, oldControl=control, oldBack=back, oldJump=jump, oldShow=showSim;
 function sizeOptions(){let a=value(K.aspect,"3:2"),crop=value(K.crop,"Desactivar")==="Activar";const sizes=crop?{"3:2":["26M","15M","6.5M"],"4:3":["23M","13M","5.8M"],"16:9":["22M","13M","5.5M"],"1:1":["17M","9.8M","4.3M"]}:{"3:2":["60M","26M","15M"],"4:3":["54M","23M","13M"],"16:9":["51M","22M","13M"],"1:1":["40M","17M","9.8M"]};return (sizes[a]||sizes["3:2"]).map((v,i)=>["L","M","S"][i]+": "+v)}
 function rule(r){let x={...r},k=x.key,raw=value(K.file,"RAW"),format=value(K.video,"XAVC S 4K");const disable=message=>{x.disabled=true;x.message=message;};
+ if(k==="1/4/0"&&!["P","A","S","M"].includes(hw.mode))disable(blocked("Modo de toma",hw.mode));
+ if(value("1/4/0","Desactivar")==="Activar"&&["P","A","S","M"].includes(hw.mode)&&["0/1/0","0/10/0","0/10/1","0/11/4","1/4/1"].includes(k))disable(blocked("Toma silenciosa","Activar"));
  if(k===K.record){x.value=rate();x.action=rates().join(";")}
  if(k===K.size){const options=sizeOptions();x.value=options.find(v=>v[0]===String(r.value)[0])||options[0];x.action=options.join(";")}
  if(k===K.af&&!hw.lens){x.value="Enfoque man.";disable(lensMsg)}
- if(x.action==="!Lens"&&!hw.lens)disable(lensMsg);
+ if((x.action==="!Lens"||k==="0/5/2")&&!hw.lens)disable(lensMsg);
  if(x.action==="!Lens"&&hw.lens){const opts={"Ajustes de enfoque":"Punto flexible: S;Punto flexible: M;Punto flexible: L","Ajust. AF cara/ojos":"@Ajust. AF cara/ojos","Pre-AF":"ON","AF Eye-Start":"ON","Rotación anillo zoom":"Izquierda(W)/Derecha(T);Derecha(W)/Izquierda(T)"};x.action=opts[x.name]||"";if(x.value==="—")x.value=x.action==="ON"?"Desactivar":""}
  if(k===K.af&&hw.lens&&x.value==="—")x.value="AF-S";
  if(k===K.raw&&raw==="JPEG")disable(blocked("Formato archivo",raw));
@@ -87,7 +91,7 @@ function rule(r){let x={...r},k=x.key,raw=value(K.file,"RAW"),format=value(K.vid
  if(k==="1/0/5"&&(format==="AVCHD"||hw.mode==="S&Q"||/^(100|120)p/.test(rate())))disable(blocked("Grabar ajuste",rate()));
  if(k==="sub:Aj. cám. len+ráp:0"){const a=pal()?["50p","25p"]:["60p","30p","24p"];x.action=a.join(";");if(!a.includes(x.value))x.value=a.at(-1)}
  if(k==="sub:Aj. cám. len+ráp:1"){const a=pal()?["100fps","50fps","25fps","12fps","6fps","3fps","2fps","1fps"]:["120fps","60fps","30fps","15fps","8fps","4fps","2fps","1fps"];x.action=a.join(";");if(!a.includes(x.value))x.value=a[0]}
- if(x.action==="!PC remoto"){if(value("sub:Función PC remoto:0","Activar")==="Activar")disable(blocked("PC remoto","Activar"));else{x.action="@Ctrl con smartphone"}}
+ if(k==="2/0/4"){if(value("sub:Función PC remoto:0","Activar")==="Activar")disable(blocked("PC remoto","Activar"));else{x.action="@Ctrl con smartphone"}}
  if(x.action.includes("Tarjeta de memoria no insertada")){let n=k.startsWith("3/")?playbackSlot():currentCard();if(!n||!card(n))disable(noCard);else if(k.startsWith("3/")&&!count(n))disable(noImage);else x.action="CARD"}
  return x}
 D.submenus["Ajust. AF cara/ojos"]=["Prior. cara/ojos AF|Activar|ON","Detección motivo|Humano|Humano;Animal","Selec. ojo d./izq.|Automático|Automático;Ojo derecho;Ojo izquierdo","Visual. cuadro cara|Activar|ON"];
@@ -175,5 +179,5 @@ document.addEventListener("keydown",e=>{if(!active)return;if(/INPUT|TEXTAREA|SEL
 index.splice(0,index.length,...D.tabs.flatMap((t,ti)=>t.pages.flatMap((p,pi)=>p[1].flatMap((s,ri)=>{let [name,,a]=s.split("|"),base={t:ti,p:pi,r:ri,name,path:t.label+" / "+p[0],sub:null};return [base,...(a?.startsWith("@")?(D.submenus[a.slice(1)]||[]).map((ss,sr)=>({...base,name:ss.split("|")[0],path:p[0]+" / "+a.slice(1),sub:sr})):[])]}))));
 normalize();save();if(active){view="shoot";render()}
 // Deterministic state-rule checks, callable from browser console.
-window.SonySimulator={rates,rule,targets,driveGroups:drives,inspect:()=>({hardware:{...hw},view,format:v(K.video,"XAVC S 4K"),rate:rate(),recording}),version:"0.2.0"};
+window.SonySimulator={rates,rule,targets,driveGroups:drives,inspect:()=>({hardware:{...hw},view,format:v(K.video,"XAVC S 4K"),rate:rate(),recording}),version:"0.3.0"};
 })();
