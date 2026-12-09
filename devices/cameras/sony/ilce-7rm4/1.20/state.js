@@ -180,14 +180,14 @@ document.addEventListener("keydown",e=>{if(!active)return;if(/INPUT|TEXTAREA|SEL
 index.splice(0,index.length,...D.tabs.flatMap((t,ti)=>t.pages.flatMap((p,pi)=>p[1].flatMap((s,ri)=>{let [name,,a]=s.split("|"),base={t:ti,p:pi,r:ri,name,path:t.label+" / "+p[0],sub:null};return [base,...(a?.startsWith("@")?(D.submenus[a.slice(1)]||[]).map((ss,sr)=>({...base,name:ss.split("|")[0],path:p[0]+" / "+a.slice(1),sub:sr})):[])]}))));
 normalize();save();if(active){view="shoot";render()}
 // Deterministic state-rule checks, callable from browser console.
-window.SonySimulator={rates,rule,targets,driveGroups:drives,inspect:()=>({hardware:{...hw},view,format:v(K.video,"XAVC S 4K"),rate:rate(),recording}),version:"0.4.0"};
+window.SonySimulator={rates,rule,targets,driveGroups:drives,inspect:()=>({hardware:{...hw},view,format:v(K.video,"XAVC S 4K"),rate:rate(),recording}),version:"0.9.3"};
 
 // Physical controls bridge. Single source of camera state, shared with the LCD.
-let powered=true,evLocked=true,focusMark="",aeLocked=false,zoomPreview=false;
+let powered=true,batteryPresent=true,evLocked=true,focusMark="",aeLocked=false,zoomPreview=false;
 const physicalDefaults={C1:"0/11/0",C2:"0/4/3",C3:"0/4/0",C4:"1/9/3",AFON:"af-on",AEL:"ae-lock"};
 const bindings=()=>({...physicalDefaults,...saved.physical});
 const modeList=["Auto","P","A","S","M","1","2","3","Película","S&Q"];
-const physicalStatus=()=>({powered,evLocked,focusMark,aeLocked,view,mode:hw.mode,ev:hw.ev,shutter:hw.shutter,aperture:hw.aperture,bindings:bindings(),memories:Object.keys(saved.memories||{})});
+const physicalStatus=()=>({powered,batteryPresent,card1:hw.card1,card2:hw.card2,lens:hw.lens,battery:hw.battery,recording,evLocked,focusMark,aeLocked,view,mode:hw.mode,ev:hw.ev,shutter:hw.shutter,aperture:hw.aperture,bindings:bindings(),memories:Object.keys(saved.memories||{})});
 function physicalMode(m){if(!powered||!modeList.includes(m))return;if(recording)stop();if(["1","2","3"].includes(m)){let preset=saved.memories?.[m];if(!preset){status("Memoria "+m+": no hay ajustes registrados. Usa Guardar memoria en el apartado de botones.");return}saved.values={...preset.values};hw.mode=preset.mode;hw.shutter=preset.shutter;hw.aperture=preset.aperture;hw.ev=preset.ev;status("Memoria "+m+" recuperada.")}else hw.mode=m;normalize();save();syncHardware();view="shoot";modal=null;render()}
 function rotatePhysical(which,delta){if(!powered)return;delta=Math.sign(delta);if(!delta)return;if(modal||view==="fn"){control(delta>0?"right":"left");return}
  if(view==="menu"){if(which==="front")setTab(tab+delta);else turnPage(delta);return}
@@ -199,7 +199,7 @@ function rotatePhysical(which,delta){if(!powered)return;delta=Math.sign(delta);i
  if(v("1/9/0","Normal")==="Invertida")delta=-delta;
  hw[what]=list[clamp(Math.max(0,list.indexOf(hw[what]))+delta,0,list.length-1)];save();render()}
 function physicalFocus(){if(!hw.lens){status("AF no disponible: objetivo no montado.");return}if(v(K.af,"Enfoque man.")==="Enfoque man."){status("Enfoque manual seleccionado.");return}focusMark="●";status("Confirmación AF simulada (sin sensor real).");render()}
-function physicalAction(id,arg){if(id==="power"){if(recording)stop();powered=!powered;modal=null;view="shoot";render();return}if(!powered){status("Enciende la cámara con ON/OFF.");return}
+function physicalAction(id,arg){if(id==="battery"){if(recording)stop();batteryPresent=!batteryPresent;if(!batteryPresent){powered=false;modal=null;view="shoot"}status(batteryPresent?"Batería insertada. Enciende con ON/OFF.":"Batería extraída.");render();return}if(id==="card1"||id==="card2"){if(recording){status("Detén la grabación antes de extraer una tarjeta.");return}hw[id]=!hw[id];syncHardware();save();status("Ranura "+id.slice(-1)+(hw[id]?": tarjeta insertada.":": tarjeta extraída."));render();return}if(id==="power"){if(!batteryPresent){status("Inserta la batería NP-FZ100.");return}if(recording)stop();powered=!powered;modal=null;view="shoot";render();return}if(!powered){status("Enciende la cámara con ON/OFF.");return}
  if(id==="mode"){physicalMode(arg);return}if(id==="save-memory"){if(!["1","2","3"].includes(arg))return;saved.memories??={};saved.memories[arg]={values:{...saved.values},mode:hw.mode,shutter:hw.shutter,aperture:hw.aperture,ev:hw.ev};save();status("Memoria "+arg+" guardada.");render();return}
  if(id==="front"||id==="rear"){rotatePhysical(id,Number(arg)||1);return}
  if(id==="ev-lock"){evLocked=!evLocked;render();return}
@@ -207,7 +207,7 @@ function physicalAction(id,arg){if(id==="power"){if(recording)stop();powered=!po
  if(id==="half"){view="shoot";modal=null;if(v("0/5/5","Activar")==="Activar")physicalFocus();else status("AF c/obturador desactivado; utiliza AF-ON.");render();return}
  if(id==="lens"){hw.lens=!hw.lens;focusMark="";normalize();syncHardware();save();render();return}
  if(id==="joystick"){if(view==="menu"||modal){control(arg||"enter");return}status("Desplazamiento de punto AF: posición gráfica pendiente.");return}
- if(id==="wheel"){control(arg||"enter");return}
+ if(id==="wheel"){control(arg||"enter");return}if(id==="drive"||id==="ISO"){cam(id==="drive"?"drive":"iso");return}
  if(id==="MOVIE"){if(v("1/9/4","Siempre")==="Solo modo Película"&&!movie()){status("Botón MOVIE restringido al modo Película.");return}cam("record");return}
  if(id==="shutter"){cam(movie()&&v("1/3/0","Desactivar")==="Activar"?"record":"photo");return}
  if(id==="Fn"&&view==="play"){hud("2/0/0");return}
