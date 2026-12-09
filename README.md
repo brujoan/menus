@@ -93,3 +93,7 @@ Segundo dispositivo independiente, en `devices/cameras/sony/ilme-fx5/1.00/`. La 
 - [HOME](https://helpguide.sony.net/ilc/2630/v1/en/contents/home_screen.html), [MENU](https://helpguide.sony.net/ilc/2630/v1/en/contents/quick_menu.html), [HUD](https://helpguide.sony.net/ilc/2630/v1/en/contents/screen_icon.html)
 - [Audio](https://helpguide.sony.net/ilc/2630/v1/en/contents/audio.html), [TC/Media](https://helpguide.sony.net/ilc/2630/v1/en/contents/tc_media.html)
 - [Botones asignables](https://helpguide.sony.net/ilc/2630/v1/en/contents/assign_button.html), [trasera](https://helpguide.sony.net/ilc/2630/v1/en/contents/unit_rear_slot.html), [superior](https://helpguide.sony.net/ilc/2630/v1/en/contents/unit_top.html), [frontal/lateral](https://helpguide.sony.net/ilc/2630/v1/en/contents/unit_left_front.html)
+
+## Versión 0.6.0 — catálogo ampliado
+
+Registro central `devices/catalog.js` con 26 dispositivos: 16 cámaras (2 simuladores beta y 14 pendientes), 5 dispositivos Hollyland y 5 luces Aputure. Catálogo agrupado por marca, búsqueda de modelos y filtros Todos / Disponibles / Próximamente. Los modelos pendientes no enlazan a simuladores ficticios ni tienen firmware asignado. Se conservaron los nombres de los modelos solicitados con normalización tipográfica. Para implementar un modelo, añadir sus archivos en la ruta de categoría/marca/modelo/firmware, registrar su enlace y cambiar su estado a beta. El catálogo no implica que se hayan desarrollado aún los 24 nuevos simuladores.
