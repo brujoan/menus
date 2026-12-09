@@ -69,3 +69,9 @@ devices/
 ```
 
 La ficha se dibuja fuera del LCD para conservar la réplica visual. Los accesos a submenús respetan los bloqueos del elemento padre. Pruebas iniciales con DOM simulado: cobertura de las 286 descripciones, búsquedas en ambos idiomas, consulta en lenguaje natural, navegación anidada y restricciones de toma silenciosa. Pendiente la revisión de cada condición con el equipo físico; los resúmenes no son una transcripción íntegra del manual y el simulador no reproduce todas las dependencias del firmware.
+
+## Versión 0.4.0 — botones físicos
+
+Apartado Botones físicos debajo del simulador: esquemas interactivos trasero, superior y frontal, 21 controles identificados, descripción, acciones y enlaces a los ajustes correspondientes. Referencias de Sony: [trasera](https://helpguide.sony.net/ilc/1930/v1/es/contents/TP0002728750.html), [superior](https://helpguide.sony.net/ilc/1930/v1/es/contents/TP0002728746.html), [frontal](https://helpguide.sony.net/ilc/1930/v1/es/contents/TP0002728751.html) y [asignaciones iniciales](https://helpguide.sony.net/ilc/1930/v1/en/contents/TP0002728096.html).
+
+El archivo `devices/cameras/sony/ilce-7rm4/1.20/physical-ui.js` contiene el mapa y las fichas; `state.js` conecta las acciones al LCD y almacenamiento. ON/OFF, C1–C4, MENU, Fn, DISP, MOVIE, reproducción, disparador, diales de exposición, objetivo y memorias 1–3 operan con el estado del simulador. Se permite reasignar C1–C4, AF-ON y AEL a una selección de funciones. Las asignaciones son compartidas entre foto/vídeo; no reproducen aún la totalidad del menú de personalización de Sony. Los esquemas no son fotografías a escala. El enfoque, AEL, reproducción y control táctil son simplificaciones; dioptrías y desplazamiento gráfico de punto AF no están implementados. 14 comprobaciones automatizadas de lógica superadas con DOM simulado; pendiente validación visual y despliegue público.
