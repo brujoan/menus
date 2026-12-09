@@ -28,3 +28,23 @@ Se han transcrito 41 páginas principales y 20 submenús, con 263 entradas de b�
 
 ## Verificación inicial
 Prueba de ejecución de JavaScript con DOM simulado: carga de datos, navegación a ISO, edición de formato de archivo, aviso de versión, favoritos y referencias a submenús. Pendiente comprobar visualmente en navegadores reales y validar cada lista/estado contra el equipo.
+
+## Versión 0.2 — motor de estados
+
+- Pantalla de toma como entrada al simulador; MENU vuelve a los ajustes, DISP alterna siete modos de visualización (según las opciones habilitadas), Fn muestra el acceso rápido. Botones ISO, DRIVE, SHUTTER, MOVIE y PLAY operativos en simulación.
+- Panel externo: dial P/A/S/M/Auto/Película/S&Q, objetivo montado/desmontado, dos ranuras SD independientes, capacidad y batería. Estado vídeo restituye el contexto observado (M, sin tarjeta ni objetivo, 63% batería, RAW, ISO 800, 1/1250). También borra los cambios de ajustes previos.
+- Selector de modo manejo de pantalla completa, inspirado en los fotogramas 00:39–00:45 del primer vídeo, con ocho grupos y 50 variantes modeladas; arriba/abajo cambia grupo y izquierda/derecha variante. Otros selectores de iconos usan el mismo patrón visual cuando procede.
+- Reglas de RAW/JPEG, tamaño de imagen, objetivo, modos foto/vídeo, sonido, proxy y medios. Tabla de grabación PAL/NTSC para XAVC S 4K, XAVC S HD y AVCHD. Disparo y grabación simulados, contadores de medios, formateo y reproducción básicos. No se crean archivos multimedia reales.
+- Se han ejecutado 14 comprobaciones de lógica con DOM simulado: entrada en live view, bloqueo de formato sin SD y habilitación con SD, AF con/sin objetivo, disparo en una y dos tarjetas, dependencias JPEG/RAW, formatos HD PAL y NTSC, HUD de manejo, variantes, bloqueo en vídeo y DISP. No equivalen a pruebas visuales en un navegador o validación en cámara real.
+
+### Referencias oficiales (ILCE-7RM4; no ILCE-7M4 ni ILCE-7RM4A)
+
+- [Iconos del monitor](https://helpguide.sony.net/ilc/1930/v1/es/contents/TP0002728743.html)
+- [Ajustes de grabación](https://helpguide.sony.net/ilc/1930/v1/es/contents/TP0002722027.html)
+- [Botón DISP](https://helpguide.sony.net/ilc/1930/v1/es/contents/TP0002721907.html)
+- [Modo de grabación en soportes](https://helpguide.sony.net/ilc/1930/v1/es/contents/TP0002726861.html)
+- [Drive Mode](https://helpguide.sony.net/ilc/1930/v1/en/contents/TP0002711838.html)
+
+### Pendientes de fidelidad
+
+La versión 0.2 no es una emulación exacta del firmware. El monitor reproduce el fondo negro observado y los elementos HUD con SVG/CSS; no simula un sensor óptico. Algunos iconos, textos, dependencias y valores se han aproximado; el menú Fn, los indicadores de histograma/nivel/audio y el almacenamiento/tiempo restante son representaciones simplificadas. La guía oficial describe funciones, pero no documenta cada fotograma ni todas las combinaciones del firmware 1.20. Las restantes pantallas de configuración avanzada requieren contraste adicional. La validación final exige comparar todas las pantallas y condiciones con una cámara física o nuevas grabaciones.
