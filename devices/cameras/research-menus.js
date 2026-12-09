@@ -81,5 +81,57 @@ group("SETTINGS · MOVIE SETTINGS",join(t("res","REC MODE","HQ;SP;LP","Calidad d
 group("OPTION MENU",join(t("focus","FOCUS","AUTO;MANUAL","Enfoque automático o manual.","focus"),t("exposure","EXPOSURE","AUTO;MANUAL","Exposición automática o manual.","ev"),t("wb","WHITE BAL.","AUTO;OUTDOOR;INDOOR;ONE PUSH","Balance blanco.","kelvin wb"),t("scene","SCENE SELECTION","AUTO;TWILIGHT;SUNRISE&SUNSET;LANDSCAPE;PORTRAIT;SPOTLIGHT;BEACH;SNOW","Escena de grabación.","escena")));
 group("MANAGE MEDIA",join(slot,format));group("VIEW IMAGES",playback);group("GENERAL SET","language|LANGUAGE SET|English;Español|Idioma de práctica.|idioma\n"+beep+"\n"+reset);
 }
+
+// Reference-guided completion of visible controls. Values are intentionally partial where exact firmware is unknown.
+function extra(groupName,lines){let group=g.find(x=>x.name===groupName);if(!group){group={name:groupName,ids:[]};g.push(group)}for(let line of lines.trim().split("\n")){let [id,label,options="",description="",keywords="",rule=""]=line.split("|");if(!id||R[id])continue;R[id]={id,label,options:options?options.split(";"):[],description,keywords,rule,group:groupName};group.ids.push(id)}}
+if(sony&&modern){
+extra("Shooting",`aspect|Aspect Ratio|3:2;16:9;1:1;4:3|Proporción de fotografía.|aspect ratio encuadre
+drive|Drive Mode|Single Shooting;Continuous Shooting;Self-timer|Modo de avance de fotografía.|ráfaga temporizador
+proxy|Proxy Recording|Off;On|Genera archivo de edición de menor tamaño.|proxy
+wind|Wind Noise Reduct.|Off;On|Reduce ruido de viento del micrófono.|audio
+audioLevel|Audio Rec Level|1;5;10;15;20;25;30;31|Nivel de grabación; selector parcial.|audio gain
+slot|Recording Media|Slot 1;Slot 2|Selecciona medio principal de práctica.|tarjeta memoria`);
+extra("Exposure/Color",`ev|Exposure Comp.|-3;-2;-1;0;+1;+2;+3|Compensación de exposición de práctica.|ev
+gamma|Gamma Display Assist|Off;On|Visualización de asistencia de gamma.|log lut
+gammaType|Gamma Disp. Assist Typ.|Auto;S-Log2→709(800%);S-Log3→709(800%);HLG(BT.2020);HLG(709)|Conversión de monitoreo.|lut gamma`);
+extra("Focus",`face|Face/Eye Prior. in AF|Off;On|Prioriza detección de cara y ojo.|eye af|lens`);
+if(!R.pp)extra("Exposure/Color",`pp|Picture Profile|Off;PP1;PP2;PP3;PP4;PP5;PP6;PP7;PP8;PP9;PP10;PP11|Perfil de imagen cuando el modo lo admite.|slog gamma`);
+}
+if(sony&&!modern){
+extra("Camera Settings1",`ev|Exposure Comp.|-3;-2;-1;0;+1;+2;+3|Compensación de exposición de práctica.|ev
+meter|Metering Mode|Multi;Center;Spot;Entire Screen Avg.;Highlight|Método de medición.|fotómetro
+dro|DRO/Auto HDR|Off;D-Range Optimizer;Auto HDR|Procesamiento tonal; opciones dependen del modo de archivo.|hdr dynamic range
+flash|Flash Mode|Flash Off;Autoflash;Fill-flash;Slow Sync.;Rear Sync.|Modo de flash.|flash|mechanical
+flashcomp|Flash Comp.|-3;-2;-1;0;+1;+2;+3|Compensación de flash.|flash ev|mechanical`);
+}
+if(fuji){
+extra("IMAGE QUALITY SETTING",`highnr|HIGH ISO NR|-4;-2;0;+2;+4|Reducción de ruido JPEG de práctica.|noise
+highlight|HIGHLIGHT TONE|-2;-1;0;+1;+2;+3;+4|Tono de altas luces.|highlights
+shadow|SHADOW TONE|-2;-1;0;+1;+2;+3;+4|Tono de sombras.|shadows
+color|COLOR|-4;-2;0;+2;+4|Saturación de imagen.|saturación
+sharp|SHARPNESS|-4;-2;0;+2;+4|Nitidez de imagen.|sharpening`);
+extra("SET UP",`brightness|LCD BRIGHTNESS|-5;-3;0;+3;+5|Brillo del monitor de práctica.|pantalla`);
+extra("MOVIE SETTING",`rate|FRAME RATE|23.98p;24p;25p;29.97p;50p;59.94p|Cadencia; opciones parciales dependientes de resolución.|fps|idle
+bitrate|BIT RATE|50Mbps;100Mbps;200Mbps;400Mbps|Tasa de datos de práctica; no constituye matriz de compatibilidad.|bitrate|idle
+wbtemp|WHITE BALANCE COLOR TEMP.|3200K;4500K;5600K;6500K|Temperatura de color de práctica.|kelvin`);
+if(is("gfx50")){R.rate.options=["23.98p","24p","25p","29.97p"];R.bitrate.options=["50Mbps"];}}
+if(nikon){extra("Photo Shooting Menu",`size|Image size|Large;Medium;Small|Tamaño de imagen de práctica.|resolución
+stab|Vibration reduction|Off;Normal;Sport|Estabilización si el objetivo o cuerpo lo admite.|vr ibis|lens`);
+if(is("z8")){let rename=g.find(x=>x.name==="Movie Shooting Menu");if(rename){rename.name="Video Recording Menu";rename.ids.forEach(id=>R[id].group=rename.name)}extra("Network Menu",`airplane|Airplane mode|OFF;ON|Desactiva comunicaciones inalámbricas.|wifi`);let order=["Photo Shooting Menu","Video Recording Menu","Custom Settings Menu","Playback Menu","Setup Menu","Network Menu","My Menu"];g.sort((a,b)=>order.indexOf(a.name)-order.indexOf(b.name));}}
+if(canon){extra("SHOOT",`ev|Exposure comp./AEB|-3;-2;-1;0;+1;+2;+3|Compensación de exposición de práctica.|aeb ev
+meter|Metering mode|Evaluative;Partial;Spot;Center-weighted average|Medición de luz.|fotómetro
+highnr|High ISO speed NR|Disable;Low;Standard;High|Reducción de ruido de alta sensibilidad.|iso noise`);if(is("r5","r5ii"))extra("Communication",`airplane|Airplane mode|Off;On|Desactiva conexiones inalámbricas.|wifi`);}
+if(is("xf")){extra("Capture Setup",`iso|ISO|50;100;200;400;800;1600;3200;6400|Sensibilidad solicitada al respaldo conectado; opciones de práctica.|iso sensibilidad`);
+extra("UI Setup",`layout|Layout|Classic;Simple|Cambia la disposición de pantalla superior del XF.|one touch top screen
+touch|Touch Screen|On;Off|Activa el control táctil del XF.|touch
+backlight|Backlight|Auto;Low;High|Iluminación del display superior; valores de práctica.|brillo`);}
+if(is("h2","h4x")){extra("Self Timer",`mirror|Mirror|MIRROR UP;MIRROR DOWN|Posición del espejo durante temporizador.|espejo
+delaymirror|Sequence|DELAY/MIRROR UP;MIRROR UP/DELAY|Secuencia entre demora y elevación de espejo.|mirror timer`);
+extra("Settings",`date|Date & time||Fecha y hora; edición pendiente.|fecha
+imageinfo|Image info||Información de imagen; depende del sistema conectado.|info`);extra("Digital",`back|Digital||Menú dependiente del respaldo compatible; no se simula el respaldo.|respaldo`);}
+if(leica){extra("REC",`wbadj|WB ADJUST.||Ajuste fino del balance de blancos; selector pendiente.|wb
+audiorec|AUDIO REC.|OFF;ON|Registra sonido con imagen compatible.|audio
+contaf|CONT.AF|OFF;ON|Mantiene ajuste continuo de enfoque.|autofocus
+aflamp|AF ASSIST LAMP|OFF;ON|Luz auxiliar de enfoque.|af`);let order=["wb","wbadj","iso","size","quality","audiorec","meter","af","contaf","aflamp","zoom","effect","stab"];g.find(x=>x.name==="REC").ids.sort((a,b)=>order.indexOf(a)-order.indexOf(b));}
 return {rows:R,groups:g};
 };
