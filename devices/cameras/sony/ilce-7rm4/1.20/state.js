@@ -71,7 +71,7 @@ D.tabs[4].icon='<svg viewBox="0 0 42 30"><path d="M15 8V5h12v3M5 10h32v16H5z M5 
 D.tabs[5].icon='<svg viewBox="0 0 42 30"><path d="M21 1l4 10 11 1-8 7 3 10-10-6-10 6 3-10-8-7 11-1z" fill="currentColor"/></svg>';
 const oldTop=topRows, oldCurrent=currentRows, oldOpen=openRow, oldChoose=choose, oldRender=render, oldModal=renderModal, oldControl=control, oldBack=back, oldJump=jump, oldShow=showSim;
 function sizeOptions(){let a=value(K.aspect,"3:2"),crop=value(K.crop,"Desactivar")==="Activar";const sizes=crop?{"3:2":["26M","15M","6.5M"],"4:3":["23M","13M","5.8M"],"16:9":["22M","13M","5.5M"],"1:1":["17M","9.8M","4.3M"]}:{"3:2":["60M","26M","15M"],"4:3":["54M","23M","13M"],"16:9":["51M","22M","13M"],"1:1":["40M","17M","9.8M"]};return (sizes[a]||sizes["3:2"]).map((v,i)=>["L","M","S"][i]+": "+v)}
-function rule(r){let x={...r},k=x.key,raw=value(K.file,"RAW"),format=value(K.video,"XAVC S 4K");const disable=message=>{x.disabled=true;x.message=message;};
+function rule(r){let x={...r},k=x.key,raw=value(K.file,"RAW"),format=value(K.video,"XAVC S 4K");const disable=message=>{x.disabled=true;if(!x.message)x.message=message;else if(!x.message.includes(message))x.message+="\n\n"+message;};
  if(k==="1/4/0"&&!["P","A","S","M"].includes(hw.mode))disable(blocked("Modo de toma",hw.mode));
  if(value("1/4/0","Desactivar")==="Activar"&&["P","A","S","M"].includes(hw.mode)&&["0/1/0","0/10/0","0/10/1","0/11/4","1/4/1"].includes(k))disable(blocked("Toma silenciosa","Activar"));
  if(k===K.record){x.value=rate();x.action=rates().join(";")}
