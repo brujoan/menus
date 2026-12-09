@@ -307,7 +307,8 @@ window.DEVICE_CATALOG = [
             "href": "devices/cameras/sony/ilme-fx5/1.00/index.html",
             "id": "ilme-fx5",
             "subcategory": "Cine",
-            "verification": "online"
+            "verification": "interface",
+            "coverage": "video-partial"
           },
           {
             "name": "Sony A7 III",
