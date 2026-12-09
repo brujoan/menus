@@ -1,4 +1,4 @@
-// Central device registry; planned entries have no firmware or simulator yet. Brand site icons are explicitly marked where wordmarks are unavailable.
+// Device catalog: availability and verification are independent. verification: complete | interface | online.
 window.DEVICE_CATALOG = [
   {
     "title": "Cámaras",
@@ -10,9 +10,13 @@ window.DEVICE_CATALOG = [
         "devices": [
           {
             "name": "Blackmagic 6K Pro",
-            "status": "planned",
+            "status": "beta",
             "id": "6k-pro",
-            "subcategory": "Cine"
+            "subcategory": "Cine",
+            "verification": "online",
+            "code": "Pocket Cinema Camera 6K Pro",
+            "href": "devices/cameras/research.html?model=blackmagic%2F6k-pro",
+            "coverage": "subset"
           }
         ],
         "logo": {
@@ -26,45 +30,73 @@ window.DEVICE_CATALOG = [
         "devices": [
           {
             "name": "Canon EOS R5",
-            "status": "planned",
+            "status": "beta",
             "id": "r5",
-            "subcategory": "Mirrorless"
+            "subcategory": "Mirrorless",
+            "verification": "online",
+            "code": "EOS R5",
+            "href": "devices/cameras/research.html?model=canon%2Fr5",
+            "coverage": "subset"
           },
           {
             "name": "Canon EOS R5 Mark II",
-            "status": "planned",
+            "status": "beta",
             "id": "r5-mark-ii",
-            "subcategory": "Mirrorless"
+            "subcategory": "Mirrorless",
+            "verification": "online",
+            "code": "EOS R5 Mark II",
+            "href": "devices/cameras/research.html?model=canon%2Fr5-mark-ii",
+            "coverage": "subset"
           },
           {
             "name": "Canon EOS 5D Mark IV",
-            "status": "planned",
+            "status": "beta",
             "id": "5d-mark-iv",
-            "subcategory": "Réflex"
+            "subcategory": "Réflex",
+            "verification": "online",
+            "code": "EOS 5D Mark IV",
+            "href": "devices/cameras/research.html?model=canon%2F5d-mark-iv",
+            "coverage": "subset"
           },
           {
             "name": "Canon EOS 5DS",
-            "status": "planned",
+            "status": "beta",
             "id": "5ds",
-            "subcategory": "Réflex"
+            "subcategory": "Réflex",
+            "verification": "online",
+            "code": "EOS 5DS",
+            "href": "devices/cameras/research.html?model=canon%2F5ds",
+            "coverage": "subset"
           },
           {
             "name": "Canon EOS 5DS R",
-            "status": "planned",
+            "status": "beta",
             "id": "5ds-r",
-            "subcategory": "Réflex"
+            "subcategory": "Réflex",
+            "verification": "online",
+            "code": "EOS 5DS R",
+            "href": "devices/cameras/research.html?model=canon%2F5ds-r",
+            "coverage": "subset"
           },
           {
             "name": "Canon EOS C80",
-            "status": "planned",
+            "status": "beta",
             "id": "c80",
-            "subcategory": "Cine"
+            "subcategory": "Cine",
+            "verification": "online",
+            "code": "EOS C80",
+            "href": "devices/cameras/research.html?model=canon%2Fc80",
+            "coverage": "subset"
           },
           {
             "name": "Canon EOS C50",
-            "status": "planned",
+            "status": "beta",
             "id": "c50",
-            "subcategory": "Cine"
+            "subcategory": "Cine",
+            "verification": "online",
+            "code": "EOS C50",
+            "href": "devices/cameras/research.html?model=canon%2Fc50",
+            "coverage": "subset"
           }
         ],
         "logo": {
@@ -78,21 +110,33 @@ window.DEVICE_CATALOG = [
         "devices": [
           {
             "name": "Fujifilm GFX 100S",
-            "status": "planned",
+            "status": "beta",
             "id": "gfx-100s",
-            "subcategory": "Cine"
+            "subcategory": "Formato medio",
+            "verification": "online",
+            "code": "GFX100S",
+            "href": "devices/cameras/research.html?model=fujifilm%2Fgfx-100s",
+            "coverage": "subset"
           },
           {
             "name": "Fujifilm GFX 100 II",
-            "status": "planned",
+            "status": "beta",
             "id": "gfx-100-ii",
-            "subcategory": "Cine"
+            "subcategory": "Formato medio",
+            "verification": "online",
+            "code": "GFX100 II",
+            "href": "devices/cameras/research.html?model=fujifilm%2Fgfx-100-ii",
+            "coverage": "subset"
           },
           {
             "name": "Fujifilm GFX 50S II",
-            "status": "planned",
+            "status": "beta",
             "id": "gfx-50s-ii",
-            "subcategory": "Cine"
+            "subcategory": "Formato medio",
+            "verification": "online",
+            "code": "GFX50S II",
+            "href": "devices/cameras/research.html?model=fujifilm%2Fgfx-50s-ii",
+            "coverage": "subset"
           }
         ],
         "logo": {
@@ -112,8 +156,12 @@ window.DEVICE_CATALOG = [
           {
             "name": "GoPro MAX 360º",
             "id": "max-360",
-            "status": "planned",
-            "subcategory": "Acción y 360°"
+            "status": "beta",
+            "subcategory": "Acción y 360°",
+            "verification": "online",
+            "code": "MAX (2019)",
+            "href": "devices/cameras/research.html?model=gopro%2Fmax-360",
+            "coverage": "subset"
           }
         ]
       },
@@ -128,14 +176,22 @@ window.DEVICE_CATALOG = [
           {
             "name": "Hasselblad H2",
             "id": "h2",
-            "status": "planned",
-            "subcategory": "Formato medio"
+            "status": "beta",
+            "subcategory": "Formato medio",
+            "verification": "online",
+            "code": "H2",
+            "href": "devices/cameras/research.html?model=hasselblad%2Fh2",
+            "coverage": "subset"
           },
           {
             "name": "Hasselblad H4X",
             "id": "h4x",
-            "status": "planned",
-            "subcategory": "Formato medio"
+            "status": "beta",
+            "subcategory": "Formato medio",
+            "verification": "online",
+            "code": "H4X",
+            "href": "devices/cameras/research.html?model=hasselblad%2Fh4x",
+            "coverage": "subset"
           }
         ]
       },
@@ -150,8 +206,12 @@ window.DEVICE_CATALOG = [
           {
             "name": "Insta360 X3",
             "id": "x3",
-            "status": "planned",
-            "subcategory": "Acción y 360°"
+            "status": "beta",
+            "subcategory": "Acción y 360°",
+            "verification": "online",
+            "code": "X3",
+            "href": "devices/cameras/research.html?model=insta360%2Fx3",
+            "coverage": "subset"
           }
         ]
       },
@@ -166,8 +226,12 @@ window.DEVICE_CATALOG = [
           {
             "name": "Leica D-LUX 3",
             "id": "d-lux-3",
-            "status": "planned",
-            "subcategory": "Compactas"
+            "status": "beta",
+            "subcategory": "Compactas",
+            "verification": "online",
+            "code": "D-LUX 3",
+            "href": "devices/cameras/research.html?model=leica%2Fd-lux-3",
+            "coverage": "subset"
           }
         ]
       },
@@ -176,15 +240,23 @@ window.DEVICE_CATALOG = [
         "devices": [
           {
             "name": "Nikon D850",
-            "status": "planned",
+            "status": "beta",
             "id": "d850",
-            "subcategory": "Réflex"
+            "subcategory": "Réflex",
+            "verification": "online",
+            "code": "D850",
+            "href": "devices/cameras/research.html?model=nikon%2Fd850",
+            "coverage": "subset"
           },
           {
             "name": "Nikon Z8",
-            "status": "planned",
+            "status": "beta",
             "id": "z8",
-            "subcategory": "Mirrorless"
+            "subcategory": "Mirrorless",
+            "verification": "online",
+            "code": "Z 8",
+            "href": "devices/cameras/research.html?model=nikon%2Fz8",
+            "coverage": "subset"
           }
         ],
         "logo": {
@@ -205,8 +277,12 @@ window.DEVICE_CATALOG = [
           {
             "name": "Phase One XF",
             "id": "xf",
-            "status": "planned",
-            "subcategory": "Formato medio"
+            "status": "beta",
+            "subcategory": "Formato medio",
+            "verification": "online",
+            "code": "XF Camera System",
+            "href": "devices/cameras/research.html?model=phase-one%2Fxf",
+            "coverage": "subset"
           }
         ]
       },
@@ -220,7 +296,8 @@ window.DEVICE_CATALOG = [
             "status": "beta",
             "action": "alpha",
             "id": "ilce-7rm4",
-            "subcategory": "Mirrorless"
+            "subcategory": "Mirrorless",
+            "verification": "interface"
           },
           {
             "name": "Sony FX5",
@@ -229,43 +306,68 @@ window.DEVICE_CATALOG = [
             "status": "beta",
             "href": "devices/cameras/sony/ilme-fx5/1.00/index.html",
             "id": "ilme-fx5",
-            "subcategory": "Cine"
+            "subcategory": "Cine",
+            "verification": "online"
           },
           {
             "name": "Sony A7 III",
-            "status": "planned",
+            "status": "beta",
             "id": "a7-iii",
-            "subcategory": "Mirrorless"
+            "subcategory": "Mirrorless",
+            "verification": "online",
+            "code": "ILCE-7M3",
+            "href": "devices/cameras/research.html?model=sony%2Fa7-iii",
+            "coverage": "subset"
           },
           {
             "name": "Sony A7S III",
-            "status": "planned",
+            "status": "beta",
             "id": "a7s-iii",
-            "subcategory": "Mirrorless"
+            "subcategory": "Mirrorless",
+            "verification": "online",
+            "code": "ILCE-7SM3",
+            "href": "devices/cameras/research.html?model=sony%2Fa7s-iii",
+            "coverage": "subset"
           },
           {
             "name": "Sony FX3",
-            "status": "planned",
+            "status": "beta",
             "id": "fx3",
-            "subcategory": "Cine"
+            "subcategory": "Cine",
+            "verification": "online",
+            "code": "ILME-FX3",
+            "href": "devices/cameras/research.html?model=sony%2Ffx3",
+            "coverage": "subset"
           },
           {
             "name": "Sony DCR-SR45 Handycam",
             "id": "dcr-sr45-handycam",
-            "status": "planned",
-            "subcategory": "Videocámaras"
+            "status": "beta",
+            "subcategory": "Videocámaras",
+            "verification": "online",
+            "code": "DCR-SR45",
+            "href": "devices/cameras/research.html?model=sony%2Fdcr-sr45-handycam",
+            "coverage": "subset"
           },
           {
             "name": "Sony DCR-SR52 Handycam",
             "id": "dcr-sr52-handycam",
-            "status": "planned",
-            "subcategory": "Videocámaras"
+            "status": "beta",
+            "subcategory": "Videocámaras",
+            "verification": "online",
+            "code": "DCR-SR52E (manual de referencia)",
+            "href": "devices/cameras/research.html?model=sony%2Fdcr-sr52-handycam",
+            "coverage": "subset"
           },
           {
             "name": "Sony DCR-SR82 Handycam",
             "id": "dcr-sr82-handycam",
-            "status": "planned",
-            "subcategory": "Videocámaras"
+            "status": "beta",
+            "subcategory": "Videocámaras",
+            "verification": "online",
+            "code": "DCR-SR82",
+            "href": "devices/cameras/research.html?model=sony%2Fdcr-sr82-handycam",
+            "coverage": "subset"
           }
         ],
         "logo": {
