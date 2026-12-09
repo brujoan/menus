@@ -1,4 +1,4 @@
-// Central device registry. Pending entries are not yet simulators; firmware is intentionally unspecified.
+// Central device registry; logos identify third-party manufacturers. Pending firmware is unspecified.
 window.DEVICE_CATALOG = [
   {
     "title": "Cámaras",
@@ -39,7 +39,12 @@ window.DEVICE_CATALOG = [
             "status": "planned",
             "id": "fx3"
           }
-        ]
+        ],
+        "logo": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/c/ca/Sony_logo.svg",
+          "source": "https://commons.wikimedia.org/wiki/File:Sony_logo.svg",
+          "background": "light"
+        }
       },
       {
         "name": "Canon",
@@ -79,7 +84,32 @@ window.DEVICE_CATALOG = [
             "status": "planned",
             "id": "c50"
           }
-        ]
+        ],
+        "logo": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/8/8d/Canon_logo.svg",
+          "source": "https://commons.wikimedia.org/wiki/File:Canon_logo.svg",
+          "background": "light"
+        }
+      },
+      {
+        "name": "Nikon",
+        "devices": [
+          {
+            "name": "Nikon D850",
+            "status": "planned",
+            "id": "d850"
+          },
+          {
+            "name": "Nikon Z8",
+            "status": "planned",
+            "id": "z8"
+          }
+        ],
+        "logo": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/f/f3/Nikon_Logo.svg",
+          "source": "https://commons.wikimedia.org/wiki/File:Nikon_Logo.svg",
+          "background": "clear"
+        }
       },
       {
         "name": "Blackmagic",
@@ -89,7 +119,12 @@ window.DEVICE_CATALOG = [
             "status": "planned",
             "id": "6k-pro"
           }
-        ]
+        ],
+        "logo": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/b/bc/Blackmagic_Design_logo.png",
+          "source": "https://commons.wikimedia.org/wiki/File:Blackmagic_Design_logo.png",
+          "background": "dark"
+        }
       },
       {
         "name": "Fujifilm",
@@ -109,7 +144,12 @@ window.DEVICE_CATALOG = [
             "status": "planned",
             "id": "gfx-50s-ii"
           }
-        ]
+        ],
+        "logo": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/a/a1/Fujifilm_logo.svg",
+          "source": "https://commons.wikimedia.org/wiki/File:Fujifilm_logo.svg",
+          "background": "light"
+        }
       }
     ]
   },
@@ -146,7 +186,12 @@ window.DEVICE_CATALOG = [
             "status": "planned",
             "id": "pyro-7"
           }
-        ]
+        ],
+        "logo": {
+          "url": "https://cdn.brandfetch.io/id3JjJD9az/theme/dark/logo.svg?c=1bxid64Mup7aczewSAYMX&t=1790880862115",
+          "source": "https://brandfetch.com/hollyland.com",
+          "background": "dark"
+        }
       }
     ]
   },
@@ -183,7 +228,12 @@ window.DEVICE_CATALOG = [
             "status": "planned",
             "id": "storm-cs32"
           }
-        ]
+        ],
+        "logo": {
+          "url": "https://euro-cine.com/wp-content/uploads/ninja-forms/8/Aputure-LOGO-scaled.png",
+          "source": "https://euro-cine.com/exhibitor/aputure-europe/",
+          "background": "light"
+        }
       }
     ]
   }
