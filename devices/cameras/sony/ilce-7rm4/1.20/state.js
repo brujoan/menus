@@ -171,7 +171,7 @@ control=c=>{if(modal?.type==="drive"){let m=modal;if(c==="back"){modal=null;rend
  if(view==="play"){if(c==="back"){back();return}playbackIndex=Math.max(0,playbackIndex+(c==="left"?-1:c==="right"?1:0));render();return}oldControl(c)};
 confirmReset=()=>{oldChoose("Restablecer ajuste",["Cancelar","Aceptar"],"Cancelar",x=>{if(x==="Aceptar"){saved.values={};saved.favorites=[];saved.hw=hw;normalize();save();view="shoot";status("Ajustes restablecidos; las tarjetas y el objetivo se conservan.")}})};
 function nextDisp(){let valid=disps.map((_,i)=>i).filter(i=>v("sub:DISP Monitor:"+i,i===6?"Desactivar":"Activar")==="Activar");if(!valid.length)valid=[1];hw.disp=valid[wrap(valid.indexOf(hw.disp)+1,valid.length)];save();view="shoot";modal=null;render()}
-function cam(c){if(c==="menu"){if(view==="menu")back();else{view="menu";modal=null;render()}}else if(c==="shoot"){view="shoot";modal=null;render()}else if(c==="disp")nextDisp();else if(c==="fn"){view=view==="fn"?"shoot":"fn";modal=null;render()}else if(c==="drive"||c==="iso"){if(view==="menu")view="shoot";hud(c)}else if(c==="photo")capture(false);else if(c==="record")capture(true);else if(c==="play"){view="play";modal=null;render()}}
+function cam(c){if(typeof powered!=="undefined"&&!powered)return;if(c==="menu"){if(view==="menu")back();else{view="menu";modal=null;render()}}else if(c==="shoot"){view="shoot";modal=null;render()}else if(c==="disp")nextDisp();else if(c==="fn"){view=view==="fn"?"shoot":"fn";modal=null;render()}else if(c==="drive"||c==="iso"){if(view==="menu")view="shoot";hud(c)}else if(c==="photo")capture(false);else if(c==="record")capture(true);else if(c==="play"){view="play";modal=null;render()}}
 document.addEventListener("click",e=>{let b=e.target.closest("button");if(!b||!active)return;let a=b.dataset;
  if(b.id==="reset"||b.id==="homebtn"||b.id==="logo"||b.id==="menu"||b.id==="fn"||a.cam||a.hud||a.rail!==undefined||a.variant!==undefined||a.quick!==undefined){e.stopImmediatePropagation();if(b.id==="homebtn"||b.id==="logo"){if(recording)stop();showHome();return}if(b.id==="reset"){if(recording)stop();confirmReset();return}if(b.id==="menu")cam("menu");else if(b.id==="fn")cam("fn");else if(a.cam)cam(a.cam);else if(a.hud)hud(a.hud);else if(a.quick!==undefined){fnIndex=+a.quick;hud(fnItems[fnIndex][1])}else if(a.rail!==undefined&&modal){if(modal.type==="drive"){modal.group=+a.rail;modal.variant=0}else modal.index=+a.rail;render()}else if(a.variant!==undefined)control(+a.variant<0?"left":"right")}},true);
 document.addEventListener("keydown",e=>{if(!active)return;if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)){if(e.target.tagName==="SELECT")e.stopImmediatePropagation();return}let c={m:"menu",d:"disp",f:"fn",i:"iso",p:"play",r:"record"," ":"photo"}[e.key.toLowerCase()];if(c){e.preventDefault();e.stopImmediatePropagation();cam(c)}},true);
@@ -179,5 +179,43 @@ document.addEventListener("keydown",e=>{if(!active)return;if(/INPUT|TEXTAREA|SEL
 index.splice(0,index.length,...D.tabs.flatMap((t,ti)=>t.pages.flatMap((p,pi)=>p[1].flatMap((s,ri)=>{let [name,,a]=s.split("|"),base={t:ti,p:pi,r:ri,name,path:t.label+" / "+p[0],sub:null};return [base,...(a?.startsWith("@")?(D.submenus[a.slice(1)]||[]).map((ss,sr)=>({...base,name:ss.split("|")[0],path:p[0]+" / "+a.slice(1),sub:sr})):[])]}))));
 normalize();save();if(active){view="shoot";render()}
 // Deterministic state-rule checks, callable from browser console.
-window.SonySimulator={rates,rule,targets,driveGroups:drives,inspect:()=>({hardware:{...hw},view,format:v(K.video,"XAVC S 4K"),rate:rate(),recording}),version:"0.3.0"};
+window.SonySimulator={rates,rule,targets,driveGroups:drives,inspect:()=>({hardware:{...hw},view,format:v(K.video,"XAVC S 4K"),rate:rate(),recording}),version:"0.4.0"};
+
+// Physical controls bridge. Single source of camera state, shared with the LCD.
+let powered=true,evLocked=true,focusMark="",aeLocked=false,zoomPreview=false;
+const physicalDefaults={C1:"0/11/0",C2:"0/4/3",C3:"0/4/0",C4:"1/9/3",AFON:"af-on",AEL:"ae-lock"};
+const bindings=()=>({...physicalDefaults,...saved.physical});
+const modeList=["Auto","P","A","S","M","1","2","3","Película","S&Q"];
+const physicalStatus=()=>({powered,evLocked,focusMark,aeLocked,view,mode:hw.mode,ev:hw.ev,shutter:hw.shutter,aperture:hw.aperture,bindings:bindings(),memories:Object.keys(saved.memories||{})});
+function physicalMode(m){if(!powered||!modeList.includes(m))return;if(recording)stop();if(["1","2","3"].includes(m)){let preset=saved.memories?.[m];if(!preset){status("Memoria "+m+": no hay ajustes registrados. Usa Guardar memoria en el apartado de botones.");return}saved.values={...preset.values};hw.mode=preset.mode;hw.shutter=preset.shutter;hw.aperture=preset.aperture;hw.ev=preset.ev;status("Memoria "+m+" recuperada.")}else hw.mode=m;normalize();save();syncHardware();view="shoot";modal=null;render()}
+function rotatePhysical(which,delta){if(!powered)return;delta=Math.sign(delta);if(!delta)return;if(modal||view==="fn"){control(delta>0?"right":"left");return}
+ if(view==="menu"){if(which==="front")setTab(tab+delta);else turnPage(delta);return}
+ if(view==="play"){control(delta>0?"right":"left");return}
+ let swap=v("1/8/5","Av / Tv")==="Tv / Av",what=(which==="front")!==swap?"aperture":"shutter";let mode=modeShort();
+ if(mode==="A")what="aperture";else if(mode==="S")what="shutter";else if(mode!=="M"){status("La exposición se controla automáticamente en este modo; cambio de programa pendiente.");return}
+ if(what==="aperture"&&!hw.lens){status("Abertura no disponible: no hay objetivo compatible.");return}
+ let list=what==="aperture"?["1.4","1.8","2","2.2","2.5","2.8","3.2","3.5","4","4.5","5","5.6","6.3","7.1","8","9","10","11","13","16","18","20","22"]:["1/8000","1/6400","1/5000","1/4000","1/3200","1/2500","1/2000","1/1600","1/1250","1/1000","1/800","1/640","1/500","1/400","1/320","1/250","1/200","1/160","1/125","1/100","1/80","1/60","1/50","1/40","1/30","1/25","1/15","1/10","1″","30″"];
+ if(v("1/9/0","Normal")==="Invertida")delta=-delta;
+ hw[what]=list[clamp(Math.max(0,list.indexOf(hw[what]))+delta,0,list.length-1)];save();render()}
+function physicalFocus(){if(!hw.lens){status("AF no disponible: objetivo no montado.");return}if(v(K.af,"Enfoque man.")==="Enfoque man."){status("Enfoque manual seleccionado.");return}focusMark="●";status("Confirmación AF simulada (sin sensor real).");render()}
+function physicalAction(id,arg){if(id==="power"){if(recording)stop();powered=!powered;modal=null;view="shoot";render();return}if(!powered){status("Enciende la cámara con ON/OFF.");return}
+ if(id==="mode"){physicalMode(arg);return}if(id==="save-memory"){if(!["1","2","3"].includes(arg))return;saved.memories??={};saved.memories[arg]={values:{...saved.values},mode:hw.mode,shutter:hw.shutter,aperture:hw.aperture,ev:hw.ev};save();status("Memoria "+arg+" guardada.");render();return}
+ if(id==="front"||id==="rear"){rotatePhysical(id,Number(arg)||1);return}
+ if(id==="ev-lock"){evLocked=!evLocked;render();return}
+ if(id==="ev"){if(evLocked){status("Desbloquea primero el dial de compensación.");return}let n=clamp(Math.round(Number(arg)*3),-9,9)/3;hw.ev=n.toFixed(1);save();render();return}
+ if(id==="half"){view="shoot";modal=null;if(v("0/5/5","Activar")==="Activar")physicalFocus();else status("AF c/obturador desactivado; utiliza AF-ON.");render();return}
+ if(id==="lens"){hw.lens=!hw.lens;focusMark="";normalize();syncHardware();save();render();return}
+ if(id==="joystick"){if(view==="menu"||modal){control(arg||"enter");return}status("Desplazamiento de punto AF: posición gráfica pendiente.");return}
+ if(id==="wheel"){control(arg||"enter");return}
+ if(id==="MOVIE"){if(v("1/9/4","Siempre")==="Solo modo Película"&&!movie()){status("Botón MOVIE restringido al modo Película.");return}cam("record");return}
+ if(id==="shutter"){cam(movie()&&v("1/3/0","Desactivar")==="Activar"?"record":"photo");return}
+ if(id==="MENU"||id==="Fn"||id==="PLAY"||id==="DISP"){cam({MENU:"menu",Fn:"fn",PLAY:"play",DISP:"disp"}[id]);return}
+ if(view==="play"&&["C3","C4","AFON","AEL","Fn"].includes(id)){if(id==="C4"){hud("3/0/2");return}if(id==="C3"){hud("3/0/0");return}if(id==="AFON"){hud("3/1/2");return}if(id==="AEL"){hud("3/2/4");return}return}
+ const b=bindings()[id];if(b==="af-on"){physicalFocus();return}if(b==="ae-lock"){aeLocked=!aeLocked;status(aeLocked?"AEL: exposición bloqueada (simulada).":"AEL liberado.");render();return}
+ if(b){if(view==="menu")view="shoot";hud(b);return}}
+const originalRenderPhysical=render;render=()=>{originalRenderPhysical();if(!powered){$("screen").innerHTML='<div style="position:absolute;inset:0;background:#000"></div>'}else if(view==="shoot"&&!modal&&(focusMark||aeLocked)){let screen=$("screen");screen.innerHTML+='<div style="position:absolute;left:15%;bottom:16%;font-size:4cqw;color:#8ce29a">'+(focusMark?"● ":"")+(aeLocked?"AEL":"")+'</div>'}};
+const originalControlPhysical=control;control=c=>{if(powered)originalControlPhysical(c)};
+const originalOpenPhysical=openRow;openRow=()=>{if(powered)originalOpenPhysical()};
+window.SonyPhysical={status:physicalStatus,action:physicalAction,defaults:physicalDefaults,modes:modeList,assign:(id,key)=>{if(!Object.hasOwn(physicalDefaults,id))return;saved.physical??={};saved.physical[id]=key;save();render()},reset:()=>{delete saved.physical;save();render()}};
+
 })();
