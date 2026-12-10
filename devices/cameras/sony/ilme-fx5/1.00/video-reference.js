@@ -24,7 +24,7 @@ function add(c,g,...r){m[c][g]??=[];m[c][g].push(r)}
 function update(id,initial,options){for(let gs of Object.values(m))for(let rs of Object.values(gs)){let r=rs.find(x=>x[0]===id);if(r){if(initial!==null)r[2]=initial;if(options!==null)r[3]=options;return}}}
 function move(id,c,g){for(let gs of Object.values(m))for(let rs of Object.values(gs)){let i=rs.findIndex(x=>x[0]===id);if(i>=0){m[c][g].push(rs.splice(i,1)[0]);return}}}
 function order(c,g,ids){let rs=m[c][g];m[c][g]=[...ids.map(id=>rs.find(r=>r[0]===id)).filter(Boolean),...rs.filter(r=>!ids.includes(r[0]))]}
-update("shootmode","Cine EI",null);update("projectfps","25",null);update("imager","FFc 3.8K 16:9",null);update("codec","X-OCN LT",null);update("colorspace","S-Gamut3/SLog3",null);update("ei","3200EI",null);update("wbtemp","3200K","RANGE:2000:15000:10:K");update("afshift","5",null);update("speed","1/25",null);update("speedcont","1/25,02",null);update("tcformat","NDF",null);update("position","C","C;L;R");update("cameraid","A","A;B;C;D;E;F;G;H;I;J;K;L;M;N;O;P;Q;R;S;T;U;V;W;X;Y;Z");update("look","s709","s709;709(800%);S-Log3;ACESproxy;ACEScct");update("hdmiformat","1920×1080P","1920×1080P;3840×2160P");update("hdmidisplay","On",null);update("frameline","On","On;Off");update("firmware","V1,00",null);update("language","Español","English;Español;Français;Deutsch;Italiano;Português;日本語");update("hours","3h",null);update("fan","Auto","Auto");update("gps","Off","On;Off");update("tally","On","On;Off");update("focusmap","Off","On;Off");update("keylock","Disable","Enable;Disable");update("network","Off","P. acc. LAN inal. 2,4G;P. acceso LAN inal. 5G;Estación LAN inalámbr.;LAN cableada;Off");update("lan","Off","On;Off");update("bt","Off","On;Off");update("ftp","Off","On;Off");update("zoomlever","3",null);update("breathing","Off","On;Off");
+update("shootmode","Cine EI",null);update("projectfps","25",null);update("imager","FFc 3.8K 16:9",null);update("codec","X-OCN LT",null);update("colorspace","S-Gamut3/SLog3",null);update("ei","3200EI",null);update("wbtemp","3200K","RANGE:2000:15000:10:K");update("afshift","5",null);update("speed","1/25",null);update("speedcont","1/25,02",null);update("tcformat","NDF",null);update("position","C","C;L;R");update("cameraid","A","A;B;C;D;E;F;G;H;I;J;K;L;M;N;O;P;Q;R;S;T;U;V;W;X;Y;Z");update("look","s709","s709;709(800%);S-Log3;ACESproxy;ACEScct");update("hdmiformat","1920×1080P","1920×1080P;3840×2160P");update("hdmidisplay","On",null);update("frameline","On","On;Off");update("firmware","V1,00",null);update("language","Español","English;Español;Français;Deutsch;Italiano;Português;日本語");update("hours","3h",null);update("fan","Auto","Auto;Minimum;Off in Rec");m.Technical["Fan Control"].find(r=>r[0]==="fan")[4]="Selecciona el modo de ventilación. En la cámara real, la protección térmica puede activar el ventilador incluso en Des. en gr. No se simula temperatura.";update("gps","Off","On;Off");update("tally","On","On;Off");update("focusmap","Off","On;Off");update("keylock","Disable","Enable;Disable");update("network","Off","P. acc. LAN inal. 2,4G;P. acceso LAN inal. 5G;Estación LAN inalámbr.;LAN cableada;Off");update("lan","Off","On;Off");update("bt","Off","On;Off");update("ftp","Off","On;Off");update("zoomlever","3",null);update("breathing","Off","On;Off");
 move("wbtemp","Shooting","White Balance");
 const A=(c,g,id,l,initial,o,desc,kw,compat)=>add(c,g,...row(id,l,initial,o,desc,kw,compat));
 const S=(g,...r)=>A("Shooting",g,...r), M=(g,...r)=>A("Monitoring",g,...r), T=(g,...r)=>A("Technical",g,...r), N=(g,...r)=>A("Network",g,...r), U=(g,...r)=>A("Maintenance",g,...r), Au=(g,...r)=>A("Audio",g,...r);
@@ -139,6 +139,42 @@ U("Firmware","fwupdate","Actualización del firmware","","","No se instala firmw
 U("Firmware","lensversion","Versión de objetivo","V--","READ","Versión de objetivo no conectado.","firmware lens");
 // Dimming appears at 4-9; keep unobserved groups separate.
 let mg=m.Monitoring, ordered={};for(const k of ["Output On/Off","Output Format","Output Display","Display On/Off","Frame Line","LCD Monitor Setting","VF Setting","Gamma Display Assist","Dimming","Focus Map","Peaking","Zebra","Focus Magnifier"])if(mg[k])ordered[k]=mg[k];m.Monitoring=ordered;
+// Additional menu choices cross-checked against the ILME-FX5/FX5B Help Guide.
+Object.assign(valueMap,{"Minimum":"Mínimo","Off in Rec":"Des. en gr","Left(W)/Right(T)":"Izqui.(W)/Derecha(T)","Right(W)/Left(T)":"Derecha(W)/Izqui.(T)","B&W":"B/N"});
+Object.assign(labels,{"review":"Ajuste","btzoom":"Tipo veloc. zoom","usb":"Modo conex. USB (PORT1)","power":"Ahorro de energía","lcdbright":"Brillo del monitor LCD","vfbright":"Brillo del visor","zebra":"Ajuste","focusmag":"Destino botón ampl. enfoque"});
+update("review","Clip","3s;10s;Clip");
+update("zoom","Optical Zoom Only","Optical Zoom Only;On(Clear Image Zoom)");
+update("btzoom","Variable","Variable;Fixed");
+update("usb","Off","Off;USB Remote;USB Tethering");
+update("power","5min","Off;30min;5min;2min;1min");
+update("zoomdirection","Left(W)/Right(T)","Left(W)/Right(T);Right(W)/Left(T)");
+update("lcdbright","8","RANGE:1:15:1:");
+update("vfbright","3","RANGE:1:7:1:");
+update("zebra","Off","Off;Zebra1;Zebra2");
+update("focusmag","LCD Monitor/VF","LCD Monitor/VF;HDMI");
+T("Exposure Assist","falsecolor","Falso color","Off","On;Off","Selecciona falso color. La superposición no se renderiza.","exposición");
+T("Exposure Assist","falsecolorhdmi","Destino: HDMI","On","On;Off","Selecciona HDMI para la ayuda de exposición virtual.","exposición");
+T("Exposure Assist","falsecolorlcd","Destino: Monitor LCD/VF","On","On;Off","Selecciona el monitor o visor para la ayuda de exposición virtual.","exposición");
+T("Test Signals","bartype","Tipo de barras de color","ARIB","ARIB;100%;75%;SMPTE","Selecciona el patrón de referencia. El LCD muestra una sola representación de práctica.","barras");
+T("Zoom","clearzoomtype","Tipo de zoom imagen clara","Smooth Priority","Optical Zoom Priority;Smooth Priority","Selecciona la prioridad del zoom de imagen clara.","zoom");
+T("Bluetooth Zoom","btstandby","Velocidad fija (espera)","3","1;2;3;4;5;6;7;8","Velocidad del mando Bluetooth en espera; no usa hardware real.","zoom mando");
+T("Bluetooth Zoom","btrec","Velocidad fija (grabación)","3","1;2;3;4;5;6;7;8","Velocidad del mando Bluetooth en grabación; no usa hardware real.","zoom mando");
+T("USB","usb2","Modo conex. USB (PORT2)","Off","Off;USB Timecode;USB Remote","Selecciona la función virtual del segundo puerto USB.","conectividad");
+T("Power Settings","powertemp","Temp. APAGA auto","Standard","Standard;High","Ajuste de menú; no se simula temperatura.","energía temperatura");
+T("Power Settings","powerusb","Alimentación USB","Auto","Auto;PORT1;PORT2;Off","Ajuste de menú; no activa un puerto real.","alimentación");
+M("LCD Monitor Setting","lcdcolor","Modo color del monitor LCD","Color","Color;B&W","Ajuste de menú del color del LCD.","monitor");
+M("VF Setting","vfselect","Selección monitor LCD/VF","LCD Priority Auto","LCD Priority Auto;VF Priority Auto;LCD Monitor;VF","Preferencia del monitor o visor en el menú.","visor");
+M("VF Setting","vfcolor","Modo color del visor","Color","Color;B&W","Ajuste de menú del color del visor.","visor");
+M("VF Setting","vfmagnification","Aumento del visor","Standard","Standard;Zoom Out","Ajuste de menú de la ampliación del visor.","visor");
+M("VF Setting","vfhdr","Imagen HDR en el visor","HDR","HDR;SDR(LCD Like)","Ajuste de menú de visualización HDR del visor.","visor hdr");
+M("Peaking","peakinglevel","Nivel de resalte","Mid","High;Mid;Low","Ajusta el nivel del resalte; no procesa imagen real.","enfoque");
+M("Peaking","peakingcolor","Color","B&W","B&W;Red;Yellow;Blue","Ajusta el color del resalte.","enfoque");
+M("Zebra","zebra1","Nivel cebra1","70%","RANGE:0:109:1:%","Ajusta el nivel de cebra1.","exposición");
+M("Zebra","zebra2","Nivel cebra2","100%","RANGE:0:109:1:%","Ajusta el nivel de cebra2.","exposición");
+order("Technical","Exposure Assist",["falsecolor","falsecolorhdmi","falsecolorlcd","colorscale"]);
+order("Monitoring","LCD Monitor Setting",["lcdbright","lcdcolor","lcdflip"]);
+order("Monitoring","VF Setting",["vfselect","vfbright","vfcolor","vfmagnification","vfhdr"]);
+order("Monitoring","Zebra",["zebra","zebra1","zebrawidth","zebra2"]);
 D.categories=Object.fromEntries(Object.entries(m).map(([c,gs])=>[c,Object.entries(gs).map(([g,rs])=>"@"+g+"\n"+rs.map(r=>r.join("|")).join("\n")).join("\n")]));
 D.quick.Project=["colorspace","projectfps","imager","codec","desqueeze","video","quality"];
 D.quick["TC/Media"]=["tcmode","tcrun","tcdisplay","tcmanual","cameraid","reel","position","formatA","formatB"];
