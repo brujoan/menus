@@ -43,10 +43,10 @@ window.DEVICE_CATALOG = [
             "status": "beta",
             "id": "r5-mark-ii",
             "subcategory": "Mirrorless",
-            "verification": "online",
+            "verification": "interface",
             "code": "EOS R5 Mark II",
-            "href": "devices/cameras/research.html?model=canon%2Fr5-mark-ii",
-            "coverage": "subset"
+            "href": "devices/cameras/canon/r5-mark-ii/index.html",
+            "coverage": "video-partial"
           },
           {
             "name": "Canon EOS 5D Mark IV",
