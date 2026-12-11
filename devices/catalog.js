@@ -1,4 +1,4 @@
-// Device catalog: availability and verification are independent. verification: complete | interface | online.
+// Device catalog: availability and verification are independent.
 window.DEVICE_CATALOG = [
   {
     "title": "Cámaras",
@@ -307,8 +307,8 @@ window.DEVICE_CATALOG = [
             "href": "devices/cameras/sony/ilme-fx5/1.00/index.html",
             "id": "ilme-fx5",
             "subcategory": "Cine",
-            "verification": "interface",
-            "coverage": "video-partial"
+            "verification": "complete",
+            "coverage": "user-approved"
           },
           {
             "name": "Sony A7 III",
