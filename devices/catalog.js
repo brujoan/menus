@@ -335,10 +335,10 @@ window.DEVICE_CATALOG = [
             "status": "beta",
             "id": "fx3",
             "subcategory": "Cine",
-            "verification": "online",
+            "verification": "complete",
             "code": "ILME-FX3",
-            "href": "devices/cameras/research.html?model=sony%2Ffx3",
-            "coverage": "subset"
+            "href": "devices/cameras/sony/fx3/index.html",
+            "coverage": "user-approved"
           },
           {
             "name": "Sony DCR-SR45 Handycam",
