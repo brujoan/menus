@@ -57,14 +57,21 @@ window.C80Data={
         "wbStep"
       ],
       [
-        "afMode",
+        "afContinuous",
+        "afImpossible",
+        "afTrack",
         "afFrame",
         "afSpeed",
         "afResponse",
-        "subject"
+        "afMode"
       ],
       [
-        "isDigital",
+        "subject",
+        "afDetect",
+        "eye",
+        "faceAE",
+        "gripZoom",
+        "gripZoomSpeed",
         "tele"
       ],
       [
@@ -78,15 +85,19 @@ window.C80Data={
         "rfs"
       ],
       [
-        "lensInfo"
+        "opticalIS",
+        "isDigital",
+        "digitalMode",
+        "motionVector",
+        "focalLength",
+        "anaCorrection"
       ]
     ],
     [
       [
         "cpfile",
         "cpedit",
-        "cpSave",
-        "cpLoad"
+        "cpSave"
       ]
     ],
     [
@@ -102,9 +113,12 @@ window.C80Data={
         "bitrate"
       ],
       [
-        "sf",
+        "recMode",
         "sfRate",
-        "preRec"
+        "continuous",
+        "frameRate",
+        "intervalTime",
+        "intervalFrames"
       ],
       [
         "slot2",
@@ -682,7 +696,7 @@ window.C80Data={
     },
     "afFrame": {
       "id": "afFrame",
-      "label": "Marco AF",
+      "label": "Cuadro AF",
       "initial": "Área completa",
       "options": [
         "Área completa",
@@ -958,13 +972,15 @@ window.C80Data={
     },
     "format": {
       "id": "format",
-      "label": "Formato grabación principal",
-      "initial": "XF-AVC",
+      "label": "Form grab principal",
+      "initial": "XF-AVC YCC422 10 bit",
       "options": [
-        "RAW",
-        "XF-AVC",
-        "XF-HEVC S",
-        "XF-AVC S"
+        "RAW LT",
+        "XF-AVC YCC422 10 bit",
+        "XF-HEVC S YCC422 10 bit",
+        "XF-HEVC S YCC420 10 bit",
+        "XF-AVC S YCC422 10 bit",
+        "XF-AVC S YCC420 8 bit"
       ],
       "rule": "idle",
       "description": "Códec principal de grabación. Combinaciones aún parciales."
@@ -1022,7 +1038,7 @@ window.C80Data={
     },
     "sfRate": {
       "id": "sfRate",
-      "label": "Vel. frames S&F",
+      "label": "Vel. frames lenta y rápida",
       "initial": "50",
       "options": [
         "25",
@@ -4116,7 +4132,7 @@ window.C80Data={
     "iso": {
       "id": "iso",
       "label": "ISO",
-      "initial": "800",
+      "initial": "200",
       "options": [
         "100",
         "200",
@@ -4228,6 +4244,222 @@ window.C80Data={
       "options": [],
       "rule": "",
       "description": "Calibración del nivel; operación física pendiente."
+    },
+    "afContinuous": {
+      "id": "afContinuous",
+      "label": "AF continuo",
+      "initial": "On",
+      "options": [
+        "On",
+        "Off"
+      ],
+      "rule": "lens",
+      "description": "Enfoque automático continuo."
+    },
+    "afImpossible": {
+      "id": "afImpossible",
+      "label": "Acción obj. si AF imposible",
+      "initial": "Detener",
+      "options": [
+        "Detener",
+        "Continuar"
+      ],
+      "rule": "lens",
+      "description": "Comportamiento cuando no se logra foco."
+    },
+    "afTrack": {
+      "id": "afTrack",
+      "label": "Seguir tras enfoque",
+      "initial": "On",
+      "options": [
+        "On",
+        "Off"
+      ],
+      "rule": "lens",
+      "description": "Seguimiento tras adquirir foco."
+    },
+    "afDetect": {
+      "id": "afDetect",
+      "label": "AF detec. motivo",
+      "initial": "On",
+      "options": [
+        "On",
+        "Off"
+      ],
+      "rule": "lens",
+      "description": "Detección de sujetos."
+    },
+    "eye": {
+      "id": "eye",
+      "label": "Detección de ojos",
+      "initial": "On",
+      "options": [
+        "On",
+        "Off"
+      ],
+      "rule": "lens",
+      "description": "Prioridad de ojos."
+    },
+    "faceAE": {
+      "id": "faceAE",
+      "label": "AE detección de cara",
+      "initial": "Off",
+      "options": [
+        "On",
+        "Off"
+      ],
+      "rule": "lens",
+      "description": "Exposición por rostro."
+    },
+    "gripZoom": {
+      "id": "gripZoom",
+      "label": "Zoom empuñadura cámara",
+      "initial": "On",
+      "options": [
+        "On",
+        "Off"
+      ],
+      "rule": "lens",
+      "description": "Zoom con objetivo compatible."
+    },
+    "gripZoomSpeed": {
+      "id": "gripZoomSpeed",
+      "label": "Veloc. zoom empu. cámara",
+      "initial": "Normal",
+      "options": [
+        "Lenta",
+        "Normal",
+        "Rápida"
+      ],
+      "rule": "lens",
+      "description": "Velocidad de zoom."
+    },
+    "opticalIS": {
+      "id": "opticalIS",
+      "label": "Estabilización óptica obj.",
+      "initial": "On",
+      "options": [
+        "On",
+        "Off"
+      ],
+      "rule": "lens",
+      "description": "Estabilización óptica."
+    },
+    "digitalMode": {
+      "id": "digitalMode",
+      "label": "Modo IS digital",
+      "initial": "Estándar",
+      "options": [
+        "Estándar",
+        "Alto"
+      ],
+      "rule": "digital",
+      "description": "Nivel de estabilización digital."
+    },
+    "motionVector": {
+      "id": "motionVector",
+      "label": "Vector mov. para IS digital",
+      "initial": "Desactivar",
+      "options": [
+        "Activar",
+        "Desactivar"
+      ],
+      "rule": "digital",
+      "description": "Información de movimiento."
+    },
+    "focalLength": {
+      "id": "focalLength",
+      "label": "Distancia focal objetivo",
+      "initial": "50mm",
+      "options": [
+        "24mm",
+        "35mm",
+        "50mm",
+        "85mm",
+        "100mm"
+      ],
+      "rule": "digital",
+      "description": "Distancia focal para IS."
+    },
+    "anaCorrection": {
+      "id": "anaCorrection",
+      "label": "Corrección anamórfica",
+      "initial": "Off",
+      "options": [
+        "On",
+        "Off"
+      ],
+      "rule": "lens",
+      "description": "Corrección dependiente del objetivo."
+    },
+    "recMode": {
+      "id": "recMode",
+      "label": "Modo de grabación",
+      "initial": "Grabación normal",
+      "options": [
+        "Grabación normal",
+        "Grabación lenta y rápida",
+        "Clip S&F / audio (WAV)",
+        "Pregrabación",
+        "Grabación A Prin/B continua",
+        "Grab. frames",
+        "Grab. interv."
+      ],
+      "rule": "idle",
+      "description": "Modo de grabación especial; captura por intervalos no ejecuta una grabación real."
+    },
+    "continuous": {
+      "id": "continuous",
+      "label": "Grabación continua",
+      "initial": "Off",
+      "options": [
+        "On",
+        "Off"
+      ],
+      "rule": "continuous",
+      "description": "Grabación continua en segunda tarjeta."
+    },
+    "frameRate": {
+      "id": "frameRate",
+      "label": "Grab. frames: Vel. frames",
+      "initial": "1",
+      "options": [
+        "1",
+        "3",
+        "6",
+        "9"
+      ],
+      "rule": "frame",
+      "description": "Número de fotogramas por operación."
+    },
+    "intervalTime": {
+      "id": "intervalTime",
+      "label": "Grab. interv.: Interv. tiempo",
+      "initial": "1 seg.",
+      "options": [
+        "1 seg.",
+        "2 seg.",
+        "5 seg.",
+        "10 seg.",
+        "30 seg.",
+        "1 min.",
+        "5 min."
+      ],
+      "rule": "interval",
+      "description": "Intervalo entre capturas."
+    },
+    "intervalFrames": {
+      "id": "intervalFrames",
+      "label": "Grab. interv.: Vel. frames",
+      "initial": "1",
+      "options": [
+        "1",
+        "3",
+        "6",
+        "9"
+      ],
+      "rule": "interval",
+      "description": "Número de fotogramas por intervalo."
     }
   }
 };
