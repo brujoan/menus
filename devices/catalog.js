@@ -123,10 +123,10 @@ window.DEVICE_CATALOG = [
             "status": "beta",
             "id": "gfx-100-ii",
             "subcategory": "Formato medio",
-            "verification": "online",
+            "verification": "interface",
             "code": "GFX100 II",
-            "href": "devices/cameras/research.html?model=fujifilm%2Fgfx-100-ii",
-            "coverage": "subset"
+            "href": "devices/cameras/fujifilm/gfx-100-ii/index.html",
+            "coverage": "video-partial"
           },
           {
             "name": "Fujifilm GFX 50S II",
