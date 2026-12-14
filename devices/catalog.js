@@ -83,10 +83,10 @@ window.DEVICE_CATALOG = [
             "status": "beta",
             "id": "c80",
             "subcategory": "Cine",
-            "verification": "online",
+            "verification": "interface",
             "code": "EOS C80",
-            "href": "devices/cameras/research.html?model=canon%2Fc80",
-            "coverage": "subset"
+            "href": "devices/cameras/canon/c80/index.html",
+            "coverage": "video-partial"
           },
           {
             "name": "Canon EOS C50",
