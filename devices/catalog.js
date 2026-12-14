@@ -43,10 +43,10 @@ window.DEVICE_CATALOG = [
             "status": "beta",
             "id": "r5-mark-ii",
             "subcategory": "Mirrorless",
-            "verification": "interface",
+            "verification": "complete",
             "code": "EOS R5 Mark II",
             "href": "devices/cameras/canon/r5-mark-ii/index.html",
-            "coverage": "video-partial"
+            "coverage": "user-approved"
           },
           {
             "name": "Canon EOS 5D Mark IV",
@@ -83,10 +83,10 @@ window.DEVICE_CATALOG = [
             "status": "beta",
             "id": "c80",
             "subcategory": "Cine",
-            "verification": "interface",
+            "verification": "complete",
             "code": "EOS C80",
             "href": "devices/cameras/canon/c80/index.html",
-            "coverage": "video-partial"
+            "coverage": "user-approved"
           },
           {
             "name": "Canon EOS C50",
