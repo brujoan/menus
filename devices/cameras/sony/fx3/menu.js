@@ -99,7 +99,8 @@ window.FX3Data={
         50,
         51,
         52,
-        53
+        53,
+        54
       ]
     }
   ],
@@ -583,17 +584,24 @@ window.FX3Data={
       ]
     },
     {
-      "n": 44,
+      "tab": 7,
+      "name": "Personal. operac.",
+      "ids": [
+        "zoomRotate"
+      ],
+      "n": 44
+    },
+    {
+      "n": 45,
       "tab": 7,
       "name": "Personalizar dial",
       "ids": [
         "dial",
-        "ring",
-        "zoomRotate"
+        "ring"
       ]
     },
     {
-      "n": 45,
+      "n": 46,
       "tab": 7,
       "name": "Operación táctil",
       "ids": [
@@ -603,7 +611,7 @@ window.FX3Data={
       ]
     },
     {
-      "n": 46,
+      "n": 47,
       "tab": 7,
       "name": "Monitor",
       "ids": [
@@ -612,7 +620,7 @@ window.FX3Data={
       ]
     },
     {
-      "n": 47,
+      "n": 48,
       "tab": 7,
       "name": "Opción de visual.",
       "ids": [
@@ -626,7 +634,7 @@ window.FX3Data={
       ]
     },
     {
-      "n": 48,
+      "n": 49,
       "tab": 7,
       "name": "Opción de visual.",
       "ids": [
@@ -634,7 +642,7 @@ window.FX3Data={
       ]
     },
     {
-      "n": 49,
+      "n": 50,
       "tab": 7,
       "name": "Opc. ajuste enrg.",
       "ids": [
@@ -643,7 +651,7 @@ window.FX3Data={
       ]
     },
     {
-      "n": 50,
+      "n": 51,
       "tab": 7,
       "name": "Opción sonido",
       "ids": [
@@ -653,7 +661,7 @@ window.FX3Data={
       ]
     },
     {
-      "n": 51,
+      "n": 52,
       "tab": 7,
       "name": "USB",
       "ids": [
@@ -663,7 +671,7 @@ window.FX3Data={
       ]
     },
     {
-      "n": 52,
+      "n": 53,
       "tab": 7,
       "name": "Salida externa",
       "ids": [
@@ -673,7 +681,7 @@ window.FX3Data={
       ]
     },
     {
-      "n": 53,
+      "n": 54,
       "tab": 7,
       "name": "Opción ajustes",
       "ids": [
@@ -685,7 +693,7 @@ window.FX3Data={
       ]
     },
     {
-      "n": 54,
+      "n": 55,
       "tab": 7,
       "name": "Opción ajustes",
       "ids": [
