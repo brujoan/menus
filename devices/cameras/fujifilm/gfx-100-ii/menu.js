@@ -29,7 +29,7 @@ window.GFXData={
         "S 7:6"
       ],
       "rule": "rawonly",
-      "description": "Dimensiones y relación de aspecto de JPEG/HEIF.",
+      "description": "Dimensiones y relación de aspecto de JPEG/HEIF. Con MODO FORM. 35 mm activado queda fijado a L 3:2.",
       "source": "video"
     },
     "quality": {
@@ -305,7 +305,7 @@ window.GFXData={
         "-5"
       ],
       "rule": "",
-      "description": "Ajuste de claridad. Opciones de práctica; cobertura parcial.",
+      "description": "Contraste local. No disponible con HEIF.",
       "source": "video"
     },
     "longnr": {
@@ -941,22 +941,8 @@ window.GFXData={
         "DESACTIVADO"
       ],
       "rule": "",
-      "description": "Ajuste del accesorio de refrigeración FAN-001.",
+      "description": "FAN-001 opcional: AUTO1 activa velocidad baja según temperatura, AUTO2 alta; BAJO y ALTO son velocidades continuas y DESACTIVADO apaga el accesorio.",
       "source": "video"
-    },
-    "multi": {
-      "id": "multi",
-      "label": "EXPOSICIÓN MÚLTIPLE",
-      "initial": "ADITIVO",
-      "options": [
-        "ADITIVO",
-        "MEDIA",
-        "CLARO",
-        "OSCURO"
-      ],
-      "rule": "manual",
-      "description": "Ajuste de exposición múltiple. Opciones de práctica; cobertura parcial.",
-      "source": "manual"
     },
     "flash": {
       "id": "flash",
@@ -1848,7 +1834,7 @@ window.GFXData={
         "14 bits"
       ],
       "rule": "",
-      "description": "Ajuste de prof. salida (bit). Opciones de práctica; cobertura parcial.",
+      "description": "Profundidad RAW: 14 bits o 16 bits en foto fija y Pixel Shift; otros avances usan 14 bits.",
       "source": "mixed"
     },
     "monoWC": {
@@ -4138,6 +4124,114 @@ window.GFXData={
       "rule": "",
       "description": "Ajuste de sombras. Opciones de práctica; cobertura parcial.",
       "source": "mixed"
+    },
+    "mLevel": {
+      "id": "mLevel",
+      "label": "AJUSTE NIVEL DE DATOS",
+      "initial": "VÍDEO",
+      "options": [
+        "VÍDEO",
+        "COMPLETO"
+      ],
+      "rule": "",
+      "description": "Rango de niveles de salida del vídeo.",
+      "source": "manual"
+    },
+    "mMeter": {
+      "id": "mMeter",
+      "label": "FOTOMETRÍA",
+      "initial": "MULTI",
+      "options": [
+        "MULTI",
+        "PONDERADA CENTRAL",
+        "PUNTUAL",
+        "PROMEDIO"
+      ],
+      "rule": "",
+      "description": "Medición de exposición en vídeo.",
+      "source": "manual"
+    },
+    "mFlicker": {
+      "id": "mFlicker",
+      "label": "AJ. VELOCIDAD OBTURADOR SIN PARPADEO",
+      "initial": "NO",
+      "options": [
+        "SÍ",
+        "NO"
+      ],
+      "rule": "",
+      "description": "Ajuste fino de obturación.",
+      "source": "manual"
+    },
+    "mISO": {
+      "id": "mISO",
+      "label": "ISO",
+      "initial": "800",
+      "options": [
+        "AUTO",
+        "100",
+        "200",
+        "400",
+        "800",
+        "1600",
+        "3200",
+        "6400",
+        "12800"
+      ],
+      "rule": "",
+      "description": "Sensibilidad de vídeo; opciones parciales.",
+      "source": "manual"
+    },
+    "waveform": {
+      "id": "waveform",
+      "label": "FORMA DE ONDA/VECTORS COPIO",
+      "initial": "NO",
+      "options": [
+        "NO",
+        "FORMA DE ONDA",
+        "VECTORSCOPIO"
+      ],
+      "rule": "",
+      "description": "Herramienta de análisis; no procesa señal real.",
+      "source": "manual"
+    },
+    "recFrame": {
+      "id": "recFrame",
+      "label": "INDICADOR CUADRO GRAB.",
+      "initial": "SÍ",
+      "options": [
+        "SÍ",
+        "NO"
+      ],
+      "rule": "",
+      "description": "Indicador de grabación.",
+      "source": "manual"
+    },
+    "tally": {
+      "id": "tally",
+      "label": "LUZ INDICADORA",
+      "initial": "NO",
+      "options": [
+        "NO",
+        "DELANTERA",
+        "TRASERA",
+        "AMBAS"
+      ],
+      "rule": "",
+      "description": "Testigos de grabación; opciones parciales.",
+      "source": "manual"
+    },
+    "mAutoCustom": {
+      "id": "mAutoCustom",
+      "label": "AJUSTE PERSONAL DE ACTUALIZACIÓN AUTO.",
+      "initial": "ACTIVAR",
+      "options": [
+        "ACTIVAR",
+        "DESACTIVAR"
+      ],
+      "rule": "",
+      "description": "Actualización de ajuste personalizado de vídeo.",
+      "source": "manual"
     }
   },
   "photo": [
@@ -4240,8 +4334,7 @@ window.GFXData={
           "crop35"
         ],
         [
-          "fan",
-          "multi"
+          "fan"
         ]
       ]
     },
@@ -4318,11 +4411,23 @@ window.GFXData={
           "movieCrop"
         ],
         [
+          "log",
+          "mLevel",
+          "mMeter",
+          "mFlicker",
           "movieIS",
           "movieBoost",
-          "zebra",
+          "mISO",
+          "zebra"
+        ],
+        [
           "zebraLevel",
-          "movieControl"
+          "waveform",
+          "movieControl",
+          "recFrame",
+          "tally",
+          "fan",
+          "mAutoCustom"
         ]
       ]
     },
@@ -4342,8 +4447,10 @@ window.GFXData={
         ],
         [
           "interNR",
+          "pixel",
           "logPriority",
-          "mPeripheral"
+          "mPeripheral",
+          "adapter"
         ]
       ]
     },
