@@ -298,10 +298,8 @@ window.C80Data={
         "assign9",
         "assign10",
         "assign11",
-        "assign12"
-      ],
-      [
-        "remoteAssign"
+        "assign12",
+        "assign13"
       ],
       [
         "remoteLink",
@@ -309,6 +307,9 @@ window.C80Data={
         "remote2",
         "remote3",
         "remote4"
+      ],
+      [
+        "remoteAssign"
       ]
     ],
     [
@@ -368,9 +369,11 @@ window.C80Data={
       ],
       [
         "fanMode",
-        "fanAlways",
         "fanStandby",
-        "fanRec"
+        "fanRec",
+        "fanAlways",
+        "levelSensitivity",
+        "levelReference"
       ],
       [
         "dcWarn",
@@ -2473,7 +2476,10 @@ window.C80Data={
         "REC",
         "AF Lock",
         "DISP",
-        "Off"
+        "Off",
+        "(NADA)",
+        "Bloq. AF",
+        "Estado de audio"
       ],
       "rule": "",
       "description": "Configuración de 1. Selector de práctica; opciones parciales."
@@ -2495,7 +2501,10 @@ window.C80Data={
         "REC",
         "AF Lock",
         "DISP",
-        "Off"
+        "Off",
+        "(NADA)",
+        "Bloq. AF",
+        "Estado de audio"
       ],
       "rule": "",
       "description": "Configuración de 2. Selector de práctica; opciones parciales."
@@ -2517,7 +2526,10 @@ window.C80Data={
         "REC",
         "AF Lock",
         "DISP",
-        "Off"
+        "Off",
+        "(NADA)",
+        "Bloq. AF",
+        "Estado de audio"
       ],
       "rule": "",
       "description": "Configuración de 3. Selector de práctica; opciones parciales."
@@ -2539,7 +2551,10 @@ window.C80Data={
         "REC",
         "AF Lock",
         "DISP",
-        "Off"
+        "Off",
+        "(NADA)",
+        "Bloq. AF",
+        "Estado de audio"
       ],
       "rule": "",
       "description": "Configuración de 4. Selector de práctica; opciones parciales."
@@ -2561,7 +2576,10 @@ window.C80Data={
         "REC",
         "AF Lock",
         "DISP",
-        "Off"
+        "Off",
+        "(NADA)",
+        "Bloq. AF",
+        "Estado de audio"
       ],
       "rule": "",
       "description": "Configuración de 5. Selector de práctica; opciones parciales."
@@ -2583,7 +2601,10 @@ window.C80Data={
         "REC",
         "AF Lock",
         "DISP",
-        "Off"
+        "Off",
+        "(NADA)",
+        "Bloq. AF",
+        "Estado de audio"
       ],
       "rule": "",
       "description": "Configuración de 6. Selector de práctica; opciones parciales."
@@ -2605,7 +2626,10 @@ window.C80Data={
         "REC",
         "AF Lock",
         "DISP",
-        "Off"
+        "Off",
+        "(NADA)",
+        "Bloq. AF",
+        "Estado de audio"
       ],
       "rule": "",
       "description": "Configuración de 7. Selector de práctica; opciones parciales."
@@ -2627,7 +2651,10 @@ window.C80Data={
         "REC",
         "AF Lock",
         "DISP",
-        "Off"
+        "Off",
+        "(NADA)",
+        "Bloq. AF",
+        "Estado de audio"
       ],
       "rule": "",
       "description": "Configuración de 8. Selector de práctica; opciones parciales."
@@ -2649,7 +2676,10 @@ window.C80Data={
         "REC",
         "AF Lock",
         "DISP",
-        "Off"
+        "Off",
+        "(NADA)",
+        "Bloq. AF",
+        "Estado de audio"
       ],
       "rule": "",
       "description": "Configuración de 9. Selector de práctica; opciones parciales."
@@ -2657,7 +2687,7 @@ window.C80Data={
     "assign10": {
       "id": "assign10",
       "label": "10",
-      "initial": "REC",
+      "initial": "(NADA)",
       "options": [
         "Balance blancos",
         "Ajustar balance blancos",
@@ -2671,7 +2701,10 @@ window.C80Data={
         "REC",
         "AF Lock",
         "DISP",
-        "Off"
+        "Off",
+        "(NADA)",
+        "Bloq. AF",
+        "Estado de audio"
       ],
       "rule": "",
       "description": "Configuración de 10. Selector de práctica; opciones parciales."
@@ -2679,7 +2712,7 @@ window.C80Data={
     "assign11": {
       "id": "assign11",
       "label": "11",
-      "initial": "AF Lock",
+      "initial": "(NADA)",
       "options": [
         "Balance blancos",
         "Ajustar balance blancos",
@@ -2693,7 +2726,10 @@ window.C80Data={
         "REC",
         "AF Lock",
         "DISP",
-        "Off"
+        "Off",
+        "(NADA)",
+        "Bloq. AF",
+        "Estado de audio"
       ],
       "rule": "",
       "description": "Configuración de 11. Selector de práctica; opciones parciales."
@@ -2701,7 +2737,7 @@ window.C80Data={
     "assign12": {
       "id": "assign12",
       "label": "12",
-      "initial": "DISP",
+      "initial": "Bloq. AF",
       "options": [
         "Balance blancos",
         "Ajustar balance blancos",
@@ -2715,7 +2751,10 @@ window.C80Data={
         "REC",
         "AF Lock",
         "DISP",
-        "Off"
+        "Off",
+        "(NADA)",
+        "Bloq. AF",
+        "Estado de audio"
       ],
       "rule": "",
       "description": "Configuración de 12. Selector de práctica; opciones parciales."
@@ -3255,10 +3294,10 @@ window.C80Data={
     "fanMode": {
       "id": "fanMode",
       "label": "Modo ventilador",
-      "initial": "Siempre",
+      "initial": "Siempre activado",
       "options": [
         "Auto",
-        "Siempre"
+        "Siempre activado"
       ],
       "rule": "",
       "description": "Ventilación continua o automática durante grabación."
@@ -3277,7 +3316,7 @@ window.C80Data={
     },
     "fanStandby": {
       "id": "fanStandby",
-      "label": "Vel. ventilador (STBY)",
+      "label": "Velocidad ventilador (STBY)",
       "initial": "Alto",
       "options": [
         "Alto",
@@ -3289,7 +3328,7 @@ window.C80Data={
     },
     "fanRec": {
       "id": "fanRec",
-      "label": "Vel. ventilador (REC)",
+      "label": "Velocidad ventilador (REC)",
       "initial": "Bajo",
       "options": [
         "Alto",
@@ -4145,6 +4184,50 @@ window.C80Data={
       ],
       "rule": "",
       "description": "Ajuste de balance blancos; cobertura parcial."
+    },
+    "assign13": {
+      "id": "assign13",
+      "label": "13",
+      "initial": "Estado de audio",
+      "options": [
+        "Balance blancos",
+        "Ajustar balance blancos",
+        "Peaking: todas",
+        "WFM: todas",
+        "Color falso: LCD",
+        "Patrón cebra: todas",
+        "Iris auto. momentáneo",
+        "Ampliación",
+        "FUNC",
+        "REC",
+        "AF Lock",
+        "DISP",
+        "Off",
+        "(NADA)",
+        "Bloq. AF",
+        "Estado de audio"
+      ],
+      "rule": "",
+      "description": "Botón AUDIO STATUS, situado en la zona de controles de audio. Su posición no aparece en las fotografías."
+    },
+    "levelSensitivity": {
+      "id": "levelSensitivity",
+      "label": "Nivel de sensibilidad",
+      "initial": "Estándar",
+      "options": [
+        "Estándar",
+        "Alto"
+      ],
+      "rule": "",
+      "description": "Sensibilidad del nivel electrónico; opciones no verificadas en vídeo."
+    },
+    "levelReference": {
+      "id": "levelReference",
+      "label": "Ajuste nivel referencia",
+      "initial": "",
+      "options": [],
+      "rule": "",
+      "description": "Calibración del nivel; operación física pendiente."
     }
   }
 };
