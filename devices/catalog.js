@@ -253,10 +253,10 @@ window.DEVICE_CATALOG = [
             "status": "beta",
             "id": "z8",
             "subcategory": "Mirrorless",
-            "verification": "online",
-            "code": "Z 8",
-            "href": "devices/cameras/research.html?model=nikon%2Fz8",
-            "coverage": "subset"
+            "verification": "interface",
+            "code": "Z 8 · C 1.01",
+            "href": "devices/cameras/nikon/z8/1.01/index.html",
+            "coverage": "video-reference"
           }
         ],
         "logo": {
