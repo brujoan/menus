@@ -1,0 +1,23 @@
+const assert=require("node:assert/strict"),vm=require("node:vm"),fs=require("node:fs"),path=require("node:path");
+const els=new Map(),storage={};const element=id=>{if(!els.has(id))els.set(id,{innerHTML:"",textContent:"",value:"",checked:false,dataset:{},listeners:{},addEventListener(e,fn){this.listeners[e]=fn},querySelector(){return null}});return els.get(id)};
+const document={getElementById:element,addEventListener(){}};
+const context={window:{},document,localStorage:{getItem:k=>storage[k],setItem:(k,v)=>storage[k]=v},setInterval(){},confirm:()=>true,prompt:()=>"B",console};vm.createContext(context);
+for(const f of ["menu.js","simulator.js"])vm.runInContext(fs.readFileSync(path.join(__dirname,f),"utf8"),context,{filename:f});
+let z=context.window.Z8_TEST, count=0;function test(name,fn){fn();count++;console.log("PASS",name)}function get(c,l){return z.get(z.find(c,l))}function apply(c,l,v){let x=z.find(c,l);z.jump(x);z.apply(x,v)}
+test("7 categorías / 445 entradas",()=>{assert.equal(z.cats.length,7);assert.equal(Object.keys(z.nodes).length,445)});
+test("versión",()=>{z.jump(z.find("setup","Versión del firmware"));assert.match(element("notice").textContent,/C 1.01/)});
+test("buscador por sinónimo",()=>{element("search").value="peaking";z.search();assert.match(element("results").innerHTML,/Contorno de enfoque/i)});
+test("RAW bloquea tamaño JPEG",()=>{assert.match(z.block(z.find("foto","Ajustes de tamaño de imagen")),/RAW/);apply("foto","Calidad de imagen","JPEG/HEIF normal");assert.equal(z.block(z.find("foto","Ajustes de tamaño de imagen")),"")});
+test("bancos separados",()=>{apply("foto","Banco del menú disparo","B");apply("foto","Calidad de imagen","RAW + JPEG/HEIF buena");apply("foto","Banco del menú disparo","A");assert.equal(get("foto","Calidad de imagen"),"JPEG/HEIF normal");apply("foto","Banco del menú disparo","B");assert.equal(get("foto","Calidad de imagen"),"RAW + JPEG/HEIF buena")});
+test("objetivo",()=>{assert.match(z.block(z.find("foto","Reducción de la vibración")),/objetivo/);element("lens").checked=true;element("lens").listeners.change();assert.equal(z.block(z.find("foto","Reducción de la vibración")),"")});
+test("códec y resolución",()=>{apply("video","Tipo de archivo de vídeo","N-RAW 12 bits (NEV)");assert.match(get("video","Tam. fotog./veloc. fotog."),/8256/);assert.equal(z.block(z.find("video","Calidad de los vídeos (N-RAW)")),"");apply("video","Tipo de archivo de vídeo","H.264 8 bits (MP4)");assert.match(get("video","Tam. fotog./veloc. fotog."),/1920/)});
+test("código de tiempo",()=>{z.jump(z.find("video","Código de tiempo"));assert.match(element("view").innerHTML,/Método de recuento/)});
+test("favoritos y ajustes recientes",()=>{z.toggleFav(z.find("video","Tipo de archivo de vídeo").id);z.root("my");assert.match(element("view").innerHTML,/Tipo de archivo de vídeo/);apply("my","Elegir ficha","Ajustes recientes");assert.match(element("view").innerHTML,/Tipo de archivo de vídeo/)});
+test("12 accesos i",()=>{assert.equal(z.quickIDs("foto").length,12);assert.equal(z.quickIDs("video").length,12);z.jump(z.find("custom","f1 Personalizar menú i"));assert.match(element("view").innerHTML,/data-slot='11'/)});
+test("grabación exige tarjeta",()=>{z.command("mode");z.command("capture");assert.match(element("notice").textContent,/tarjeta/);element("card1").checked=true;element("card1").listeners.change();z.command("capture");assert.match(element("status").innerHTML,/REC/);z.command("capture");assert.match(element("notice").textContent,/guardado/)});
+test("reproducción",()=>{z.command("play");assert.match(element("view").innerHTML,/VÍDEO 0001/)});
+test("persistencia",()=>{assert.match(Object.values(storage)[0],/H\.264 8 bits/);assert.equal(z.state().clips.length,1)});
+test("todas las entradas no acción navegables",()=>{let n=0;for(let x of Object.values(z.nodes)){if(x.action)continue;z.jump(x,false);n++}assert(n>350)});
+test("modo avión",()=>{apply("red","Modo avión","ON");assert.match(z.block(z.find("red","Conectar con dispos. inteligente")),/Modo avión/)});
+test("firmware sigue accesible y categorías intactas",()=>{z.root("setup");assert.match(element("view").innerHTML,/Versión del firmware/)});
+console.log(count+" comprobaciones superadas");
